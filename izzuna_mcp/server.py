@@ -2,12 +2,15 @@ import os
 import json
 import uuid
 from typing import Optional
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
+from mcp.server.apps import Apps
 
 APP_NAME = os.getenv("IZZUNA_APP_NAME", "Izzuna AI Labs")
 PORT = int(os.getenv("PORT", "8000"))
 
-mcp = FastMCP(
+apps = Apps()
+
+mcp = MCPServer(
     APP_NAME,
     instructions=(
         "Izzuna AI Labs adalah AI Creative Production Studio dengan 12 studio. "
@@ -16,10 +19,7 @@ mcp = FastMCP(
         "Tools menghasilkan materi teks dan kerangka produksi; jangan mengklaim telah "
         "menghasilkan media jika belum ada integrasi generator."
     ),
-    host="0.0.0.0",
-    port=PORT,
-    stateless_http=True,
-    json_response=True,
+    extensions=[apps],
 )
 
 STUDIOS = [
@@ -146,37 +146,24 @@ for sid, name, purpose in STUDIOS:
 
 # MCP App UI: katalog visual 12 studio di dalam ChatGPT.
 CATALOG_URI = "ui://izzuna/catalog-v1.html"
+WEB_DIR = Path(__file__).parent / "web"
 
-@mcp.resource(
+apps.add_html_resource(
     CATALOG_URI,
+    (WEB_DIR / "catalog.html").read_text(encoding="utf-8"),
     name="Katalog Visual Izzuna Labs",
+    title="12 Studio Kreatif IZZUNA LABS ID",
     description="Katalog visual 12 studio kreatif dengan gambar dan tombol pilihan.",
-    mime_type="text/html;profile=mcp-app",
-    meta={
-        "ui": {
-            "prefersBorder": True,
-            "csp": {"resourceDomains": ["https://images.unsplash.com"]},
-        },
-        "openai/widgetCSP": {
-            "resource_domains": ["https://images.unsplash.com"],
-        },
-    },
+    csp=None,
+    prefers_border=True,
 )
-def izzuna_catalog_ui() -> str:
-    """UI katalog visual untuk ChatGPT."""
-    return (Path(__file__).parent / "web" / "catalog.html").read_text(encoding="utf-8")
 
-@mcp.tool(
+@apps.tool(
+    resource_uri=CATALOG_URI,
+    visibility=["model", "app"],
     name="show_studio_catalog",
     title="Tampilkan Katalog Studio Izzuna",
-    description="Menampilkan katalog visual 12 studio Izzuna Labs dengan gambar dan pilihan studio.",
-    meta={
-        "ui": {"resourceUri": CATALOG_URI, "visibility": ["model", "app"]},
-        "openai/outputTemplate": CATALOG_URI,
-        "openai/toolInvocation/invoking": "Menampilkan katalog 12 studio Izzuna",
-        "openai/toolInvocation/invoked": "Katalog studio siap dipilih",
-        "openai/widgetAccessible": True,
-    },
+    description="Tampilkan katalog visual 12 studio Izzuna Labs dengan gambar dan pilihan studio.",
 )
 def show_studio_catalog() -> dict:
     """Tampilkan katalog 12 studio kreatif dalam bentuk kartu visual."""

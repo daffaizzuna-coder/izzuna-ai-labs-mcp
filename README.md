@@ -1,7 +1,7 @@
 # Izzuna AI Labs — Custom MCP Server (Public)
 **Version 1.0.1 | Imagine. Create. Produce.**
 
-MCP server Python yang mengekspos 21 studio kreatif sebagai tools melalui MCP Streamable HTTP pada endpoint `/mcp`.
+MCP server Python yang mengekspos 12 studio kreatif sebagai tools melalui MCP Streamable HTTP pada endpoint `/mcp`.
 
 > ZIP ini berisi source code. Server belum online sampai dijalankan di komputer atau di-deploy ke hosting HTTPS. Akses publik tanpa login berarti siapa pun yang mengetahui URL dapat memanggil tools.
 
@@ -57,7 +57,7 @@ Hosting gratis dapat memiliki batas penggunaan, waktu tidur, atau perubahan kete
 Jika akun/workspace Anda menyediakan custom MCP connector, tambahkan sebagai **Streamable HTTP** dengan URL HTTPS berakhiran `/mcp`. Ketersediaan fitur bergantung pada paket, wilayah, kebijakan produk, dan izin administrator workspace. Server publik tidak otomatis membuat fitur ini tersedia di semua akun.
 
 ## Tools
-`list_studios`, `get_studio_details`, `start_project`, `continue_project`, `build_production_package`, dan 21 tools khusus studio.
+`list_studios`, `get_studio_details`, `start_project`, `continue_project`, `build_production_package`, dan 12 tools khusus studio.
 
 ## Batasan dan keamanan
 - Ini workflow/prompt server; belum menghasilkan gambar, video, atau audio secara langsung.

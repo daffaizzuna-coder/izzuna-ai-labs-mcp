@@ -10,7 +10,7 @@ PORT = int(os.getenv("PORT", "8000"))
 mcp = FastMCP(
     APP_NAME,
     instructions=(
-        "Izzuna AI Labs adalah AI Creative Production Studio dengan 21 studio. "
+        "Izzuna AI Labs adalah AI Creative Production Studio dengan 12 studio. "
         "Gunakan tools studio untuk membantu pengguna mengembangkan ide menjadi brief, "
         "storyboard, prompt gambar/video, arahan audio, dan quality control. "
         "Tools menghasilkan materi teks dan kerangka produksi; jangan mengklaim telah "
@@ -23,27 +23,18 @@ mcp = FastMCP(
 )
 
 STUDIOS = [
-    ("01","Animation Studio","Animasi, desain karakter, storyboard, dan prompt video."),
-    ("02","Affiliate Studio","Konten affiliate, UGC, hook, CTA, dan product storytelling."),
-    ("03","Advertising Studio","Konsep iklan produk, jasa, dan bisnis."),
-    ("04","Cinematic Studio","Visual sinematik realistis dan storytelling."),
-    ("05","Education Studio","Konten pendidikan, profil sekolah, dan edukasi."),
-    ("06","C-Drama Studio","Drama serial bergaya Tiongkok."),
-    ("07","Blockbuster Movie Studio","Konsep film, worldbuilding, karakter, dan adegan."),
-    ("08","Podcast Studio","Konsep podcast, host, dialog, dan klip pendek."),
-    ("09","Indonesian Folklore Studio","Cerita rakyat Indonesia dan adaptasi storytelling."),
-    ("10","Talking Objects Studio","Karakter benda fiksi yang berbicara."),
-    ("11","Horror Viral Studio","Cerita horor fiksi dan atmosfer misteri."),
-    ("12","Satisfying Content Studio","Konten satisfying, kerajinan, makanan, dan restorasi."),
-    ("13","Indonesian Sinetron & FTV","Sinetron, FTV, konflik cerita, dan dialog."),
-    ("14","Music Visual Studio","Konsep musik original dan video klip."),
-    ("15","Animal & Pet Story Studio","Cerita hewan, pet, dan habitat."),
-    ("16","Micro Drama Series","Drama vertikal pendek dengan hook dan cliffhanger."),
-    ("17","AI Influencer Studio","Persona influencer virtual dan konsep UGC."),
-    ("18","AI Dance & Motion Studio","Koreografi, beat map, dan arahan gerak."),
-    ("19","Documentary & History Studio","Dokumenter, sejarah, dan pemeriksaan fakta."),
-    ("20","Meme & Brainrot Comedy","Meme dan komedi absurd orisinal."),
-    ("21","Video Transition Studio","Transisi video, start/end frame, dan motion bridge."),
+    ("01","AI Animasi Cerita Kita","Video animasi 3D, desain karakter, cerita animasi, dan storyboard."),
+    ("02","AI Realistic Cinematic Generator","Video realistis sinematik dengan karakter, profesi, travel, dan sejarah."),
+    ("03","AI Iklan Storyboard Generator","Video iklan, poster, dan storyboard untuk produk, makanan, properti, dan otomotif."),
+    ("04","Video PPDB & Edukasi","Video promosi sekolah, PPDB, profil pendidikan, dan konten edukasi."),
+    ("05","C-Drama Creator Elite","Drama romantis, cerita fiksi, intrik, dan karakter konsisten."),
+    ("06","AI Film Blockbuster Studio Pro","Film AI skala besar, aksi, fantasi, petualangan, dan VFX."),
+    ("07","AI Podcast Studio","Podcast AI, host virtual, wawancara, talkshow, dan klip pendek."),
+    ("08","Cerita Rakyat Indonesia","Cerita rakyat, legenda, sejarah, dan budaya Nusantara."),
+    ("09","AI Objek Berbicara Studio","Karakter objek yang berbicara, termasuk makanan, minuman, dan benda."),
+    ("10","AI Konten Satisfying Studio","Video miniatur, ASMR, time-lapse, restorasi, dan proses satisfying."),
+    ("11","Cerita Horor Viral","Video horor realistis, misteri, atmosfer seram, dan plot twist."),
+    ("12","Affiliate Studio","Video affiliate, review produk, UGC, showcase, dan promosi."),
 ]
 
 SESSIONS = {}
@@ -53,7 +44,7 @@ def find_studio(studio_id: str):
     for item in STUDIOS:
         if item[0] == sid:
             return {"id": item[0], "name": item[1], "purpose": item[2]}
-    raise ValueError("Studio tidak ditemukan. Gunakan ID 01 sampai 21.")
+    raise ValueError("Studio tidak ditemukan. Gunakan ID 01 sampai 12.")
 
 def start(studio_id: str, idea: str, duration: str = "30 detik",
           style: str = "Sinematik profesional", target_generator: str = "Belum ditentukan",
@@ -79,7 +70,7 @@ def start(studio_id: str, idea: str, duration: str = "30 detik",
 
 @mcp.tool()
 def list_studios() -> dict:
-    """Menampilkan katalog lengkap 21 studio Izzuna AI Labs."""
+    """Menampilkan katalog lengkap 12 studio Izzuna AI Labs."""
     return {"brand": APP_NAME, "count": len(STUDIOS),
             "studios": [{"id": a, "name": b, "purpose": c} for a,b,c in STUDIOS]}
 
@@ -93,7 +84,7 @@ def start_project(studio_id: str, idea: str, duration: str = "30 detik",
                   visual_style: str = "Sinematik profesional",
                   target_generator: str = "Belum ditentukan",
                   reference_notes: str = "") -> dict:
-    """Memulai proyek. Isi studio_id 01-21 dan jelaskan ide proyek."""
+    """Memulai proyek. Isi studio_id 01-12 dan jelaskan ide proyek."""
     if len(idea.strip()) < 3:
         raise ValueError("Jelaskan ide proyek minimal 3 karakter.")
     return start(studio_id, idea, duration, visual_style, target_generator, reference_notes)
@@ -148,7 +139,7 @@ def make_studio_tool(studio_id, studio_name, purpose):
     studio_tool.__doc__ = f"Memulai workflow {studio_name}. {purpose} Berikan ide, durasi, gaya visual, generator target, dan catatan referensi."
     return studio_tool
 
-# Daftarkan 21 tool khusus agar studio dapat dipilih langsung dari daftar tools.
+# Daftarkan 12 tool khusus agar studio dapat dipilih langsung dari daftar tools.
 for sid, name, purpose in STUDIOS:
     mcp.tool()(make_studio_tool(sid, name, purpose))
 

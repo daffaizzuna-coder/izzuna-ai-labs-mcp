@@ -3,10 +3,35 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light;--p:#5420bd;--p2:#7c3aed;--ink:#211638;--muted:#716b80}
-*{box-sizing:border-box}body{margin:0;padding:18px;background:linear-gradient(145deg,#f8f5ff,#eee7ff);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
-header{text-align:center;padding:12px 8px 22px}.brand{font-size:13px;font-weight:900;letter-spacing:2px;color:#6832c3}.brand b{display:inline-grid;place-items:center;background:linear-gradient(135deg,#28d9ff,#9253ff);color:#fff;border-radius:12px;width:30px;height:30px;margin-right:8px}h1{font-size:clamp(22px,4vw,30px);margin:10px 0 6px}header p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 auto;max-width:520px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:#fff;border:1px solid #e8e0f5;border-radius:18px;padding:10px;box-shadow:0 7px 22px #48208012;min-width:0}.photo{height:124px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(130deg,#5220bc,#9d78ed)}.photo img{width:100%;height:100%;object-fit:cover;display:block}.num{position:absolute;top:9px;left:9px;background:#5d21c9;color:#fff;border:2px solid #ffffff88;border-radius:10px;padding:5px 9px;font-weight:900}.card h2{font-size:16px;margin:12px 4px 5px}.desc{font-size:12px;line-height:1.5;color:var(--muted);margin:0 4px 10px;min-height:36px}.tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 4px 12px}.tags span{font-size:10px;background:#f3edff;color:#6030a7;padding:5px 8px;border-radius:30px}.choose{border:0;border-radius:24px;background:linear-gradient(90deg,#5420bd,#8b42e9);color:white;font-weight:800;padding:11px 12px;width:100%;cursor:pointer}.workspace{display:none;background:#fff;border:1px solid #e6def3;border-radius:18px;padding:18px;margin-top:16px}.workspace.open{display:block}.workspace h2{margin:0 0 5px}.workspace p{color:var(--muted);font-size:13px}.workspace label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}.workspace textarea,.workspace select{width:100%;padding:11px;border:1px solid #ddd3ee;border-radius:10px;font:inherit}.workspace button{margin-top:12px}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1ff;padding:12px;border-radius:10px;font-size:12px}.hint{text-align:center;font-size:11px;color:#81788f;margin:18px 0 4px}
+:root{color-scheme:light;--blue:#2167f5;--blue2:#438bff;--ink:#14213d;--muted:#66748c}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:linear-gradient(145deg,#f7faff,#edf3ff);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+header{text-align:center;padding:12px 8px 22px}
+.brand{font-size:13px;font-weight:900;letter-spacing:2px;color:#245bd4}
+.brand b{display:inline-grid;place-items:center;background:linear-gradient(135deg,#28d9ff,#438bff);color:#fff;border-radius:12px;width:30px;height:30px;margin-right:8px}
+h1{font-size:clamp(22px,4vw,30px);margin:10px 0 6px}
+header p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 auto;max-width:520px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:720px;margin:0 auto}
+.card{background:#fff;border:1px solid #dfe8f8;border-radius:24px;padding:14px;box-shadow:0 8px 26px #245bd414;min-width:0}
+.photo{height:clamp(150px,34vw,230px);border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(130deg,#2167f5,#8db7ff)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;top:10px;left:10px;background:var(--blue);color:#fff;border:2px solid #ffffffaa;border-radius:14px;padding:8px 12px;font-weight:900;font-size:22px;box-shadow:0 4px 12px #163b9250}
+.card h2{font-size:clamp(18px,4vw,23px);margin:12px 4px 6px}
+.desc{font-size:clamp(14px,3.5vw,17px);line-height:1.55;color:var(--muted);margin:0 4px 14px;min-height:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 16px}
+.tags span{font-size:14px;background:#f3f7ff;color:#29436e;border:1px solid #dce7f8;padding:7px 12px;border-radius:30px;font-weight:650}
+.tags span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:8px}
+.choose{border:0;border-radius:40px;background:linear-gradient(90deg,#2167f5,#438bff);color:white;font-weight:800;font-size:17px;padding:15px 18px;width:100%;cursor:pointer;box-shadow:0 7px 18px #2167f533}
+.workspace{display:none;background:#fff;border:1px solid #dce7f8;border-radius:22px;padding:18px;margin:18px auto 0;max-width:720px}
+.workspace.open{display:block}
+.workspace h2{margin:0 0 5px}
+.workspace p{color:var(--muted);font-size:13px}
+.workspace label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+.workspace textarea,.workspace select{width:100%;padding:11px;border:1px solid #d5e1f5;border-radius:10px;font:inherit}
+.workspace button{margin-top:12px}
+.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7ff;padding:12px;border-radius:10px;font-size:12px}
+.hint{text-align:center;font-size:11px;color:#81788f;margin:18px 0 4px}
+@media(min-width:900px){.grid{max-width:760px}}
 </style></head>
 <body>
 <header><div class="brand"><b>✦</b> IZZUNA LABS ID</div><h1>12 Studio Kreatif untuk Produksi Konten AI</h1><p>Pilih studio untuk membuka ruang kerja kreatif. Setiap studio punya alur kerja khusus.</p></header>

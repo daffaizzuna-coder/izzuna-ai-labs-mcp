@@ -76,7 +76,7 @@ def list_studios() -> dict:
 
 @mcp.tool()
 def get_studio_details(studio_id: str) -> dict:
-    """Melihat detail studio. studio_id harus 01 sampai 21."""
+    """Melihat detail studio. studio_id harus 01 sampai 12."""
     return find_studio(studio_id)
 
 @mcp.tool()
@@ -153,11 +153,6 @@ async def health_check(request):
     return JSONResponse({"status": "ok", "name": APP_NAME, "version": "1.0.0"})
 app.routes.append(Route("/health", health_check, methods=["GET"]))
 
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=PORT)
-
-
 from pathlib import Path
 from starlette.responses import FileResponse, HTMLResponse
 from starlette.requests import Request
@@ -200,3 +195,8 @@ app.routes.extend([
     Route("/studio/{studio_id}", studio_page, methods=["GET"]),
     Route("/api/start", start_api, methods=["POST"]),
 ])
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=PORT)

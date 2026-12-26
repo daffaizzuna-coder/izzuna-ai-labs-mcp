@@ -156,3 +156,47 @@ app.routes.append(Route("/health", health_check, methods=["GET"]))
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=PORT)
+
+
+from pathlib import Path
+from starlette.responses import FileResponse, HTMLResponse
+from starlette.requests import Request
+
+WEB_DIR = Path(__file__).parent / "web"
+
+async def home_page(request):
+    return FileResponse(WEB_DIR / "index.html")
+
+async def studio_page(request):
+    sid = request.path_params["studio_id"]
+    try:
+        studio = find_studio(sid)
+    except ValueError:
+        return HTMLResponse("<h1>Studio tidak ditemukan</h1><a href='/'>Kembali ke katalog</a>", status_code=404)
+    page = """<!doctype html><html lang='id'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Studio Izzuna Labs</title>
+    <style>body{font-family:system-ui;background:linear-gradient(145deg,#1b0936,#5420a0);padding:24px;color:#201536}.panel{max-width:680px;margin:35px auto;background:white;border-radius:24px;padding:26px;box-shadow:0 20px 60px #09001866}h1{color:#4b16a8}label{display:block;font-weight:700;margin:16px 0 6px}input,textarea,select{width:100%;padding:13px;border:1px solid #ddd3ef;border-radius:12px;font:inherit}button{margin-top:18px;background:linear-gradient(90deg,#5920c2,#914eff);color:white;border:0;border-radius:30px;padding:14px 24px;font-weight:800;font-size:16px;width:100%}a{color:#6d32c7}pre{white-space:pre-wrap;background:#f5f0ff;padding:14px;border-radius:12px}</style>
+    <main class='panel'><a href='/'>← Kembali ke katalog</a><h1>"""+studio["name"]+"""</h1><p>Ruang kerja kreatif IZZUNA LABS ID. Isi ide proyekmu untuk memulai.</p>
+    <form id='f'><label>Ide proyek</label><textarea name='idea' rows='4' placeholder='Ceritakan konten yang ingin kamu buat...' required></textarea><label>Durasi</label><select name='duration'><option>15 detik</option><option selected>30 detik</option><option>60 detik</option><option>90 detik</option></select><label>Gaya visual</label><input name='visual_style' value='Sinematik profesional'><label>Generator target (opsional)</label><input name='target_generator' placeholder='Contoh: generator pilihanmu'><label>Catatan referensi (opsional)</label><textarea name='reference_notes' rows='3'></textarea><button>Mulai Proyek</button></form><section id='result'></section></main>
+    <script>document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target));data.studio_id='"""+studio["id"]+"""';const out=document.getElementById('result');out.innerHTML='<p>Menyiapkan brief...</p>';try{const r=await fetch('/api/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json();out.innerHTML='<h2>Brief proyek berhasil dibuat</h2><pre>'+JSON.stringify(j,null,2)+'</pre>'}catch(err){out.textContent='Gagal memulai proyek: '+err.message}});</script></html>"""
+    return HTMLResponse(page)
+
+async def start_api(request: Request):
+    data = await request.json()
+    try:
+        result = start(
+            data.get("studio_id", ""),
+            data.get("idea", ""),
+            data.get("duration", "30 detik"),
+            data.get("visual_style", "Sinematik profesional"),
+            data.get("target_generator", "Belum ditentukan"),
+            data.get("reference_notes", ""),
+        )
+        return JSONResponse(result)
+    except (ValueError, AttributeError) as exc:
+        return JSONResponse({"error": str(exc)}, status_code=400)
+
+app.routes.extend([
+    Route("/", home_page, methods=["GET"]),
+    Route("/studio/{studio_id}", studio_page, methods=["GET"]),
+    Route("/api/start", start_api, methods=["POST"]),
+])

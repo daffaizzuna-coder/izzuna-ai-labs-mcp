@@ -38,6 +38,42 @@ STUDIOS = [
     ("12","Affiliate Studio","Video affiliate, review produk, UGC, showcase, dan promosi."),
 ]
 
+MASTER_DNA = """IZZUNA LABS ID — MASTER CREATIVE DNA
+Use Bahasa Indonesia by default. Preserve approved character identity, face, age, proportions, wardrobe, accessories, personality, voice traits and relationships across scenes.
+Preserve visual art direction, palette, lighting, materials, rendering style and aspect ratio.
+Preserve locations, era, props, world rules, chronology, motivations and story facts.
+Maintain coherent camera language, framing, movement and scene geography.
+Preserve approved voice identity, accent, pace, ambience and sound motifs. Do not imitate a real person voice without authorization.
+Before each scene, compare against approved project DNA and previous scenes. Do not change locked details unless explicitly requested.
+Apply studio defaults first, project choices second, and user overrides third. An override changes only the named attribute.
+When information is missing, select sensible studio-specific defaults and label them as automatic choices. Do not force users to invent prompts.
+Produce creative brief, character/style bible, storyboard, image prompts, video prompts, audio direction and continuity checklist as appropriate.
+Never claim media has been rendered unless a connected generator actually rendered it.
+"""
+
+STUDIO_DNA = {
+ "01":{"default_style":"Clay Animation","defaults":{"story":"Dongeng petualangan keluarga","look":"Tekstur plastisin, karakter model-sheet konsisten, pencahayaan lembut"}},
+ "02":{"default_style":"Realistic cinematic","defaults":{"camera":"Gerak kamera sinematik stabil","lighting":"Natural realistis","continuity":"Wajah, kostum, lokasi dan waktu konsisten"}},
+ "03":{"default_style":"Premium product commercial","defaults":{"structure":"Hook, manfaat, demonstrasi, CTA","product_lock":"Bentuk, label, warna dan proporsi produk tidak berubah"}},
+ "04":{"default_style":"Inspirational educational","defaults":{"tone":"Informatif, ramah, terpercaya","structure":"Pembuka, informasi utama, ajakan"}},
+ "05":{"default_style":"C-drama cinematic","defaults":{"character_lock":"Wajah, kostum, relasi dan kepribadian tokoh konsisten","story":"Konflik emosional dan kesinambungan episode"}},
+ "06":{"default_style":"Epic blockbuster","defaults":{"world":"Aturan dunia dan skala visual konsisten","action":"Aksi terbaca jelas dan kontinuitas gerak terjaga"}},
+ "07":{"default_style":"Professional podcast","defaults":{"host_lock":"Identitas host, suara dan gaya bicara konsisten","audio":"Dialog jelas dan level audio seimbang"}},
+ "08":{"default_style":"Nusantara cinematic animation","defaults":{"culture":"Konteks budaya dan periode sejarah dihormati","world":"Busana, arsitektur dan properti sesuai latar"}},
+ "09":{"default_style":"Expressive 3D talking object","defaults":{"object_lock":"Bentuk dan warna objek konsisten","voice":"Suara sesuai kepribadian objek"}},
+ "10":{"default_style":"Satisfying macro cinematic","defaults":{"detail":"Tekstur dan tahapan proses terlihat jelas","continuity":"Posisi objek dan progres proses tidak melompat"}},
+ "11":{"default_style":"Atmospheric horror","defaults":{"mood":"Atmosfer dan palet horor konsisten","story":"Ketegangan meningkat dengan logika cerita terjaga"}},
+ "12":{"default_style":"Authentic UGC product review","defaults":{"product_lock":"Detail produk dan klaim akurat","tone":"Natural, transparan, tanpa klaim palsu"}}
+}
+
+def build_dna(studio, brief):
+    profile = STUDIO_DNA[studio["id"]]
+    return {"dna_version":"1.0","project_id":brief.get("project_id"),"studio":studio,
+            "master_rules":MASTER_DNA,"studio_profile":profile,
+            "approved_choices":{"idea":brief.get("idea"),"duration":brief.get("duration"),
+            "visual_style":brief.get("visual_style") or profile["default_style"],
+            "target_generator":brief.get("target_generator"),"reference_notes":brief.get("reference_notes")},
+            "continuity_status":"DNA dibuat; detail yang belum dipilih memakai default studio sampai dikunci."}
 SESSIONS = {}
 
 def find_studio(studio_id: str):
@@ -59,10 +95,12 @@ def start(studio_id: str, idea: str, duration: str = "30 detik",
         "target_generator": target_generator,
         "reference_notes": reference_notes
     }
-    SESSIONS[session_id] = {"studio": studio, "brief": brief, "answers": []}
+    brief["project_id"] = session_id
+    dna = build_dna(studio, brief)
+    SESSIONS[session_id] = {"studio": studio, "brief": brief, "answers": [], "dna": dna}
     return {
         "brand": APP_NAME, "session_id": session_id, "studio": studio,
-        "stage": "Creative Brief", "brief": brief,
+        "stage": "Creative Brief", "brief": brief, "project_dna": dna,
         "next_question": (
             "Apa tujuan utama konten ini dan siapa target audiensnya? "
             "Contoh tujuan: promosi, edukasi, hiburan, atau storytelling."
@@ -104,6 +142,15 @@ def continue_project(session_id: str, answer: str) -> dict:
         "instruction": "Tanyakan satu detail penting pada satu waktu; jangan ulangi informasi yang sudah diberikan."
     }
 
+
+@mcp.tool()
+def get_project_dna(session_id: str) -> dict:
+    """Mengambil DNA karakter, visual, cerita, dan kontinuitas proyek."""
+    state = SESSIONS.get(session_id)
+    if not state:
+        return {"error": "Sesi tidak ditemukan. Mulai proyek baru dengan start_project."}
+    return {"session_id": session_id, "project_dna": state.get("dna"), "answers": state["answers"]}
+
 @mcp.tool()
 def build_production_package(session_id: str) -> dict:
     """Menyusun kerangka production package dari sesi yang sudah dibuat."""
@@ -113,6 +160,8 @@ def build_production_package(session_id: str) -> dict:
     return {
         "brand": APP_NAME, "session_id": session_id, "studio": state["studio"],
         "brief": state["brief"], "answers": state["answers"],
+        "project_dna": state.get("dna", build_dna(state["studio"], state["brief"])),
+        "master_dna_prompt": MASTER_DNA,
         "deliverables": {
             "creative_direction": "Pilih konsep terkuat yang sesuai tujuan dan audiens.",
             "storyline": "Buat pembuka, pengembangan, dan penutup sesuai durasi.",

@@ -6,6 +6,7 @@ import uuid
 from typing import Optional
 from mcp.server import MCPServer
 from mcp.server.apps import Apps, ResourceCsp
+from mcp.server.transport_security import TransportSecuritySettings
 
 APP_NAME = os.getenv("IZZUNA_APP_NAME", "Izzuna AI Labs")
 PORT = int(os.getenv("PORT", "8000"))
@@ -282,7 +283,9 @@ def show_studio_catalog() -> dict:
     }
 
 # Health endpoint untuk hosting checks; MCP endpoint otomatis berada di /mcp.
-app = mcp.streamable_http_app()
+# Allow the public Hostless hostname; otherwise the SDK rejects deployed requests with HTTP 421 before MCP initialization.
+transport_security = TransportSecuritySettings(allowed_hosts=["izzuna-ai-labs-mcp.hostless.app", "izzuna-ai-labs-mcp.hostless.app:*"])
+app = mcp.streamable_http_app(transport_security=transport_security)
 
 # Lightweight health route for hosting health checks.
 from starlette.responses import JSONResponse

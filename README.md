@@ -53,6 +53,9 @@ Cara umum: GitHub + Render.
 
 Hosting gratis dapat memiliki batas penggunaan, waktu tidur, atau perubahan ketentuan. ZIP tidak membuat domain/hosting secara otomatis.
 
+### Penyimpanan proyek permanen (Render)
+Blueprint `render.yaml` memakai paket **Starter** dengan persistent disk 1 GB pada `/var/data` dan variabel `IZZUNA_DB_PATH=/var/data/izzuna.sqlite3`. Ini diperlukan agar database SQLite tidak hilang saat container diganti atau server di-redeploy. Paket Free tidak menyediakan persistent disk untuk kebutuhan ini. Pastikan disk tetap terpasang pada service yang sama saat deploy.
+
 ## C. Hubungkan ke ChatGPT
 Jika akun/workspace Anda menyediakan custom MCP connector, tambahkan sebagai **Streamable HTTP** dengan URL HTTPS berakhiran `/mcp`. Ketersediaan fitur bergantung pada paket, wilayah, kebijakan produk, dan izin administrator workspace. Server publik tidak otomatis membuat fitur ini tersedia di semua akun.
 

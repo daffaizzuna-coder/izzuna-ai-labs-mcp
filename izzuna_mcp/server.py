@@ -4,7 +4,7 @@ import json
 import uuid
 from typing import Optional
 from mcp.server import MCPServer
-from mcp.server.apps import Apps
+from mcp.server.apps import Apps, ResourceCsp
 
 APP_NAME = os.getenv("IZZUNA_APP_NAME", "Izzuna AI Labs")
 PORT = int(os.getenv("PORT", "8000"))
@@ -155,7 +155,7 @@ apps.add_html_resource(
     name="Katalog Visual Izzuna Labs",
     title="12 Studio Kreatif IZZUNA LABS ID",
     description="Katalog visual 12 studio kreatif dengan gambar dan tombol pilihan.",
-    csp=None,
+    csp=ResourceCsp(resource_domains=['https://images.unsplash.com', 'https://esm.sh'], connect_domains=['https://esm.sh']),
     prefers_border=True,
 )
 

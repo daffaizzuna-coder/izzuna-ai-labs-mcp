@@ -143,6 +143,53 @@ def make_studio_tool(studio_id, studio_name, purpose):
 for sid, name, purpose in STUDIOS:
     mcp.tool()(make_studio_tool(sid, name, purpose))
 
+
+# MCP App UI: katalog visual 12 studio di dalam ChatGPT.
+CATALOG_URI = "ui://izzuna/catalog-v1.html"
+
+@mcp.resource(
+    CATALOG_URI,
+    name="Katalog Visual Izzuna Labs",
+    description="Katalog visual 12 studio kreatif dengan gambar dan tombol pilihan.",
+    mime_type="text/html;profile=mcp-app",
+    meta={
+        "ui": {
+            "prefersBorder": True,
+            "resourceDomains": ["https://images.unsplash.com"],
+        },
+        "openai/widgetCSP": {
+            "resource_domains": ["https://images.unsplash.com"],
+        },
+    },
+)
+def izzuna_catalog_ui() -> str:
+    """UI katalog visual untuk ChatGPT."""
+    return (Path(__file__).parent / "web" / "catalog.html").read_text(encoding="utf-8")
+
+@mcp.tool(
+    name="show_studio_catalog",
+    title="Tampilkan Katalog Studio Izzuna",
+    description="Menampilkan katalog visual 12 studio Izzuna Labs dengan gambar dan pilihan studio.",
+    meta={
+        "ui": {"resourceUri": CATALOG_URI, "visibility": ["model", "app"]},
+        "openai/outputTemplate": CATALOG_URI,
+        "openai/toolInvocation/invoking": "Menampilkan katalog 12 studio Izzuna",
+        "openai/toolInvocation/invoked": "Katalog studio siap dipilih",
+        "openai/widgetAccessible": True,
+    },
+)
+def show_studio_catalog() -> dict:
+    """Tampilkan katalog 12 studio kreatif dalam bentuk kartu visual."""
+    return {
+        "brand": APP_NAME,
+        "title": "12 Studio Kreatif IZZUNA LABS ID",
+        "studios": [
+            {"id": sid, "name": name, "description": purpose}
+            for sid, name, purpose in STUDIOS
+        ],
+        "instruction": "Pilih salah satu studio untuk memulai proyek kreatif."
+    }
+
 # Health endpoint untuk hosting checks; MCP endpoint otomatis berada di /mcp.
 app = mcp.streamable_http_app()
 

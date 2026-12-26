@@ -38,7 +38,9 @@ header p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 auto;max-wid
 <section class="grid" id="catalog"></section>
 <section class="workspace" id="workspace"><h2 id="studioName">Ruang Kerja Studio</h2><p id="studioDesc"></p><form id="projectForm"><label for="idea">Ide proyek</label><textarea id="idea" rows="3" required placeholder="Ceritakan konten yang ingin kamu buat..."></textarea><label for="duration">Durasi</label><select id="duration"><option>15 detik</option><option selected>30 detik</option><option>60 detik</option><option>90 detik</option></select><label for="style">Gaya visual</label><select id="style"><option>Sinematik profesional</option><option>Realistis</option><option>Animasi 3D</option><option>Dokumenter</option><option>Komedi</option><option>Horor atmosferik</option></select><button class="choose" type="submit">Mulai Proyek</button></form><div id="result"></div></section>
 <p class="hint">Imagine · Create · Produce — pilih kartu untuk memulai.</p>
-<script>
+<script type="module">
+import { App } from "https://esm.sh/@modelcontextprotocol/ext-apps@1/app-with-deps";
+const app = new App({name:"Izzuna AI Labs",version:"1.0.0"});
 const data=[
 ["AI Animasi Cerita Kita","Animasi 3D, karakter, cerita, dan storyboard.",["3D Pixar","Clay Animation","Karakter"],"photo-1485846234645-a62644f84728"],
 ["AI Realistic Cinematic Generator","Video realistis sinematik dengan visual profesional.",["Profesi","Travel","Sejarah"],"photo-1478720568477-152d9b164e26"],
@@ -47,15 +49,35 @@ const data=[
 ["C-Drama Creator Elite","Drama romantis, intrik, dan karakter konsisten.",["C-Drama","Romantis","Storyline"],"photo-1518837695005-2083093ee35b"],
 ["AI Film Blockbuster Studio Pro","Film skala besar, aksi, fantasi, dan petualangan.",["Film","Aksi","VFX"],"photo-1517604931442-7e0c8ed2963c"],
 ["AI Podcast Studio","Podcast AI, host virtual, wawancara, dan talkshow.",["Podcast","Interview","Diskusi"],"photo-1478737270239-2f02b77fc618"],
-["Cerita Rakyat Indonesia","Legenda, sejarah, dan budaya Nusantara.",["Legenda","Budaya","Edukasi"],"photo-1518709268805-4e9042af9f23"],
-["AI Objek Berbicara Studio","Objek bicara: makanan, minuman, dan benda.",["Objek","Makanan","Minuman"],"photo-1556911220-bff31c812dba"],
-["AI Konten Satisfying Studio","Miniatur, ASMR, restorasi, dan time-lapse.",["Miniatur","Restorasi","ASMR"],"photo-1581578731548-c64695cc6952"],
+["Cerita Rakyat Indonesia","Legenda, sejarah, dan budaya Nusantara.",["Legenda","Budaya","Animasi","Edukasi"],"photo-1518709268805-4e9042af9f23"],
+["AI Objek Berbicara Studio","Objek/karakter yang berbicara: makanan, minuman, dan organ tubuh.",["Objek","Makanan","Minuman","Organ Tubuh"],"photo-1556911220-bff31c812dba"],
+["AI Konten Satisfying Studio","Video miniatur, ASMR, time-lapse, restorasi, dan proses satisfying.",["Miniatur","Restorasi","ASMR"],"photo-1581578731548-c64695cc6952"],
 ["Cerita Horor Viral","Cerita horor, misteri, dan atmosfer mencekam.",["Horor","Misteri","Plot Twist"],"photo-1518709268805-4e9042af9f23"],
 ["Affiliate Studio","Review produk, UGC, showcase, dan promosi.",["Review","UGC","Promosi"],"photo-1523275335684-37898b6baf30"]
 ];
 let selected=0;
 const grid=document.getElementById("catalog");
-data.forEach((s,i)=>{const id=String(i+1).padStart(2,"0");const c=document.createElement("article");c.className="card";c.innerHTML='<div class="photo"><img loading="lazy" alt="" src="https://images.unsplash.com/'+s[3]+'?auto=format&fit=crop&w=900&q=75"><span class="num">'+id+'</span></div><h2>'+s[0]+'</h2><p class="desc">'+s[1]+'</p><div class="tags">'+s[2].map(t=>'<span>'+t+'</span>').join("")+'</div><button class="choose" type="button">Mulai Studio →</button>';c.querySelector("button").addEventListener("click",()=>openStudio(i));grid.appendChild(c)});
-function openStudio(i){selected=i;document.getElementById("studioName").textContent=data[i][0];document.getElementById("studioDesc").textContent=data[i][1];document.getElementById("workspace").classList.add("open");document.getElementById("workspace").scrollIntoView({behavior:"smooth",block:"start"})}
-document.getElementById("projectForm").addEventListener("submit",async e=>{e.preventDefault();const result=document.getElementById("result");result.innerHTML="<p>Menyiapkan ruang proyek...</p>";const args={studio_id:String(selected+1).padStart(2,"0"),idea:document.getElementById("idea").value,duration:document.getElementById("duration").value,visual_style:document.getElementById("style").value};try{if(window.openai&&typeof window.openai.callTool==="function"){const r=await window.openai.callTool("start_project",args);result.innerHTML='<h3>Brief proyek siap</h3><pre class="result">'+JSON.stringify(r.structuredContent||r,null,2)+'</pre>'}else{result.innerHTML='<p class="result">Studio dipilih: '+data[selected][0]+'\nIde: '+args.idea+'\nDurasi: '+args.duration+'\nGaya: '+args.visual_style+'\n\nKirim detail ini ke chat untuk melanjutkan workflow proyek.</p>'}}catch(err){result.innerHTML='<p class="result">Tidak dapat memanggil tool: '+String(err.message||err)+'</p>'}});
+data.forEach((s,i)=>{
+ const id=String(i+1).padStart(2,"0"), c=document.createElement("article"); c.className="card";
+ c.innerHTML='<div class="photo"><img loading="lazy" alt="'+s[0]+'" src="https://images.unsplash.com/'+s[3]+'?auto=format&fit=crop&w=1200&q=85"><span class="num">'+id+'</span></div><h2>'+s[0]+'</h2><p class="desc">'+s[1]+'</p><div class="tags">'+s[2].map(t=>'<span>'+t+'</span>').join("")+'</div><button class="choose" type="button">Mulai Studio →</button>';
+ c.querySelector("button").addEventListener("click",()=>openStudio(i)); grid.appendChild(c);
+});
+function openStudio(i){
+ selected=i; document.getElementById("studioName").textContent=data[i][0]; document.getElementById("studioDesc").textContent=data[i][1];
+ document.getElementById("workspace").classList.add("open"); document.getElementById("workspace").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("projectForm").addEventListener("submit",async e=>{
+ e.preventDefault(); const result=document.getElementById("result"); result.textContent="Menyiapkan brief proyek...";
+ const args={studio_id:String(selected+1).padStart(2,"0"),idea:document.getElementById("idea").value,duration:document.getElementById("duration").value,visual_style:document.getElementById("style").value};
+ try{
+  const r=await app.callServerTool({name:"start_project",arguments:args});
+  const text=r.content?.filter(x=>x.type==="text").map(x=>x.text).join("\\n")||JSON.stringify(r.structuredContent||r,null,2);
+  result.innerHTML=""; const pre=document.createElement("pre"); pre.className="result"; pre.textContent=text; result.appendChild(pre);
+ }catch(err){result.textContent="Gagal memulai proyek: "+(err.message||String(err));}
+});
+app.ontoolresult=(result)=>{
+ const cards=result.structuredContent?.studios;
+ if(Array.isArray(cards)&&grid.children.length===0){ /* catalog is already rendered from local studio data */ }
+};
+app.connect().catch(err=>{document.getElementById("result").textContent="Koneksi aplikasi belum tersedia: "+(err.message||String(err));});
 </script></body></html>

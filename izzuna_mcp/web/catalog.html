@@ -1,110 +1,39 @@
 <!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{color-scheme:light;--blue:#2167f5;--blue2:#438bff;--ink:#14213d;--muted:#66748c}
-*{box-sizing:border-box}
-body{margin:0;padding:18px;background:linear-gradient(145deg,#f7faff,#edf3ff);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
-header{text-align:center;padding:12px 8px 22px}
-.brand{font-size:13px;font-weight:900;letter-spacing:2px;color:#245bd4}
-.brand b{display:inline-grid;place-items:center;background:linear-gradient(135deg,#28d9ff,#438bff);color:#fff;border-radius:12px;width:30px;height:30px;margin-right:8px}
-h1{font-size:clamp(22px,4vw,30px);margin:10px 0 6px}
-header p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 auto;max-width:520px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:720px;margin:0 auto}
-.card{background:#fff;border:1px solid #dfe8f8;border-radius:24px;padding:14px;box-shadow:0 8px 26px #245bd414;min-width:0}
-.photo{height:clamp(150px,34vw,230px);border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(130deg,#2167f5,#8db7ff)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.num{position:absolute;top:10px;left:10px;background:var(--blue);color:#fff;border:2px solid #ffffffaa;border-radius:14px;padding:8px 12px;font-weight:900;font-size:22px;box-shadow:0 4px 12px #163b9250}
-.card h2{font-size:clamp(18px,4vw,23px);margin:12px 4px 6px}
-.desc{font-size:clamp(14px,3.5vw,17px);line-height:1.55;color:var(--muted);margin:0 4px 14px;min-height:0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 16px}
-.tags span{font-size:14px;background:#f3f7ff;color:#29436e;border:1px solid #dce7f8;padding:7px 12px;border-radius:30px;font-weight:650}
-.tags span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:8px}
-.choose{border:0;border-radius:40px;background:linear-gradient(90deg,#2167f5,#438bff);color:white;font-weight:800;font-size:17px;padding:15px 18px;width:100%;cursor:pointer;box-shadow:0 7px 18px #2167f533}
-.workspace{display:none;background:#fff;border:1px solid #dce7f8;border-radius:22px;padding:18px;margin:18px auto 0;max-width:720px}
-.workspace.open{display:block}
-.workspace h2{margin:0 0 5px}
-.workspace p{color:var(--muted);font-size:13px}
-.workspace label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
-.workspace textarea,.workspace select{width:100%;padding:11px;border:1px solid #d5e1f5;border-radius:10px;font:inherit}
-.workspace button{margin-top:12px}
-.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7ff;padding:12px;border-radius:10px;font-size:12px}
-.stepbar{display:flex;gap:7px;margin:16px 0}.stepdot{flex:1;text-align:center;padding:8px 4px;border-radius:12px;background:#edf2fb;color:#70809a;font-size:12px;font-weight:800}.stepdot.active{background:#2167f5;color:white}.stepdot.done{background:#dce9ff;color:#245bd4}
-.step-title{font-size:19px;font-weight:850;margin:16px 0 5px}.step-help{font-size:13px;color:var(--muted);margin:0 0 14px}
-.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.option{border:1.5px solid #dce6f7;background:#fff;border-radius:14px;padding:13px 10px;text-align:left;font:inherit;font-size:14px;font-weight:700;color:#29436e;cursor:pointer}.option.selected{border-color:#2167f5;background:#edf4ff;color:#174fc4;box-shadow:inset 0 0 0 1px #2167f5}.option.selected:before{content:"✓ ";color:#2167f5}.wizard-actions{display:flex;gap:9px}.wizard-actions button{flex:1}.secondary{background:#edf2fb!important;color:#31517f!important;box-shadow:none!important}.recommend{display:inline-block;margin:8px 0 0;color:#16814b;font-size:12px;font-weight:800}
-.hint{text-align:center;font-size:11px;color:#81788f;margin:18px 0 4px}
-@media(min-width:900px){.grid{max-width:760px}}
-</style></head>
-<body>
-<header><div class="brand"><b>✦</b> IZZUNA LABS ID</div><h1>12 Studio Kreatif untuk Produksi Konten AI</h1><p>Pilih studio untuk membuka ruang kerja kreatif. Setiap studio punya alur kerja khusus.</p></header>
+:root{--blue:#2167f5;--ink:#14213d;--muted:#64748b}*{box-sizing:border-box}body{margin:0;padding:18px;background:linear-gradient(145deg,#f7faff,#edf3ff);font-family:system-ui,sans-serif;color:var(--ink)}header{text-align:center;padding:12px 8px 22px}header h1{font-size:clamp(22px,4vw,30px);margin:10px 0}header p{color:var(--muted);line-height:1.5}.grid,.workspace{max-width:720px;margin:auto}.grid{display:grid;gap:18px}.card,.workspace{background:white;border:1px solid #dfe8f8;border-radius:22px;padding:14px;box-shadow:0 8px 26px #245bd414}.photo{height:clamp(150px,34vw,230px);border-radius:16px;overflow:hidden;position:relative;background:#dce8ff}.photo img{width:100%;height:100%;object-fit:cover}.num{position:absolute;top:10px;left:10px;background:var(--blue);color:white;padding:8px 13px;border-radius:13px;font-size:22px;font-weight:900}.card h2{font-size:21px;margin:12px 4px 6px}.desc{color:var(--muted);line-height:1.5;margin:0 4px 12px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px 14px}.tags span{background:#f1f6ff;border:1px solid #dce7f8;padding:7px 12px;border-radius:30px;font-size:14px}.tags span:before{content:"● ";color:var(--blue)}button{cursor:pointer}.choose{border:0;border-radius:32px;background:linear-gradient(90deg,#2167f5,#438bff);color:white;font-weight:800;font-size:16px;padding:14px;width:100%;margin-top:10px}.workspace{display:none;margin-top:18px}.workspace.open{display:block}.stepbar{display:flex;gap:6px;margin:16px 0}.stepdot{flex:1;text-align:center;padding:8px 3px;border-radius:10px;background:#edf2fb;color:#74829a;font-size:11px;font-weight:800}.stepdot.active,.stepdot.done{background:#2167f5;color:white}.help{color:var(--muted);font-size:13px}.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}.option{border:1.5px solid #dce6f7;background:white;border-radius:13px;padding:13px 9px;text-align:left;font-weight:700;color:#29436e}.option.selected{border-color:var(--blue);background:#edf4ff;color:#174fc4}.actions{display:flex;gap:9px}.actions button{flex:1}.secondary{background:#edf2fb;color:#31517f}.workspace label{display:block;font-weight:750;margin:15px 0 6px}.workspace input,.workspace select{width:100%;padding:12px;border:1px solid #d5e1f5;border-radius:11px;font:inherit}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7ff;padding:13px;border-radius:12px;font-size:13px;line-height:1.55;margin-top:12px}.promptbox{background:#f8faff;border:1px solid #dce7f8;border-radius:14px;padding:13px;margin-top:12px}.promptbox h3{margin:0 0 8px;font-size:16px}.promptbox p{white-space:pre-wrap;font-size:13px;line-height:1.55}.copy{background:#e8efff;color:#1d50bc;border:0;border-radius:10px;padding:9px 12px;font-weight:800}.hidden{display:none}.hint{text-align:center;color:#8994a7;font-size:12px;margin:18px}
+</style></head><body>
+<header><div style="font-weight:900;color:#245bd4;letter-spacing:2px">✦ IZZUNA LABS ID</div><h1>12 Studio Kreatif untuk Produksi Konten AI</h1><p>Pilih studio, ikuti langkah pilihan, lalu dapatkan prompt Text-to-Image dan Image-to-Video beserta DNA konsistensi proyek.</p></header>
 <section class="grid" id="catalog"></section>
-<section class="workspace" id="workspace"><h2 id="studioName">Ruang Kerja Studio</h2><p id="studioDesc"></p><div class="stepbar" id="stepbar"></div><div id="wizard"></div><div id="result"></div></section>
-<p class="hint">Imagine · Create · Produce — pilih kartu untuk memulai.</p>
+<section class="workspace" id="workspace"><h2 id="studioName"></h2><p id="studioDesc" class="help"></p><div class="stepbar" id="stepbar"></div><div id="wizard"></div><div id="result"></div></section><p class="hint">Pilih studio untuk memulai. Rekomendasi otomatis sudah disiapkan.</p>
 <script type="module">
 import { App } from "https://esm.sh/@modelcontextprotocol/ext-apps@1/app-with-deps";
-const app = new App({name:"Izzuna AI Labs",version:"1.0.0"});
-const data=[
-["AI Animasi Cerita Kita","Animasi 3D, karakter, cerita, dan storyboard.",["3D Pixar","Clay Animation","Karakter"],"photo-1485846234645-a62644f84728"],
-["AI Realistic Cinematic Generator","Video realistis sinematik dengan visual profesional.",["Profesi","Travel","Sejarah"],"photo-1478720568477-152d9b164e26"],
-["AI Iklan Storyboard Generator","Iklan produk, bisnis, dan storyboard promosi.",["Produk","Makanan","Properti"],"photo-1558655146-9f40138edfeb"],
-["Video PPDB & Edukasi","Promosi sekolah, PPDB, profil, dan edukasi.",["Promosi","Sekolah","Profil"],"photo-1509062522246-3755977927d7"],
-["C-Drama Creator Elite","Drama romantis, intrik, dan karakter konsisten.",["C-Drama","Romantis","Storyline"],"photo-1518837695005-2083093ee35b"],
-["AI Film Blockbuster Studio Pro","Film skala besar, aksi, fantasi, dan petualangan.",["Film","Aksi","VFX"],"photo-1517604931442-7e0c8ed2963c"],
-["AI Podcast Studio","Podcast AI, host virtual, wawancara, dan talkshow.",["Podcast","Interview","Diskusi"],"photo-1478737270239-2f02b77fc618"],
-["Cerita Rakyat Indonesia","Legenda, sejarah, dan budaya Nusantara.",["Legenda","Budaya","Animasi","Edukasi"],"photo-1518709268805-4e9042af9f23"],
-["AI Objek Berbicara Studio","Objek/karakter yang berbicara: makanan, minuman, dan organ tubuh.",["Objek","Makanan","Minuman","Organ Tubuh"],"photo-1556911220-bff31c812dba"],
-["AI Konten Satisfying Studio","Video miniatur, ASMR, time-lapse, restorasi, dan proses satisfying.",["Miniatur","Restorasi","ASMR"],"photo-1581578731548-c64695cc6952"],
-["Cerita Horor Viral","Cerita horor, misteri, dan atmosfer mencekam.",["Horor","Misteri","Plot Twist"],"photo-1518709268805-4e9042af9f23"],
-["Affiliate Studio","Review produk, UGC, showcase, dan promosi.",["Review","UGC","Promosi"],"photo-1523275335684-37898b6baf30"]
+const app=new App({name:"Izzuna AI Labs",version:"1.0.0"});
+const studios=[
+["AI Animasi Cerita Kita","Animasi, karakter, cerita, storyboard.",["3D Pixar","Clay Animation","Anime 2D","2D Cartoon","Stop Motion"],"photo-1485846234645-a62644f84728",["Petualangan","Fakta menarik","Sekolah","Hewan","Dongeng"],["Anak-anak","Remaja","Keluarga"]],
+["AI Realistic Cinematic Generator","Video realistis sinematik dan karakter.",["Realistis sinematik","Dokumenter","Film epik","Travel cinematic"],"photo-1478720568477-152d9b164e26",["Profesi","Travel","Sejarah","Kehidupan sehari-hari"],["Natural","Dramatis","Golden hour"]],
+["AI Iklan Storyboard Generator","Iklan produk, makanan, properti, otomotif.",["Iklan premium","UGC","Luxury commercial","Minimalis"],"photo-1558655146-9f40138edfeb",["Produk","Makanan","Properti","Otomotif","Fashion"],["Awareness","Review","Penjualan"]],
+["Video PPDB & Edukasi","Promosi sekolah, PPDB, profil, edukasi.",["Dokumenter sekolah","Motion graphic","Cinematic","Animasi edukasi"],"photo-1509062522246-3755977927d7",["PPDB","Profil sekolah","Fasilitas","Prestasi","Edukasi"],["Siswa","Orang tua","Masyarakat"]],
+["C-Drama Creator Elite","Drama romantis, intrik, karakter konsisten.",["C-Drama","Romansa sinematik","Melodrama","Modern drama"],"photo-1518837695005-2083093ee35b",["Romantis","Keluarga","Persahabatan","Intrik","Balas dendam"],["Modern","Sejarah","Fantasi"]],
+["AI Film Blockbuster Studio Pro","Film aksi, fantasi, petualangan, VFX.",["Blockbuster 3D","Live action","Sci-fi","Fantasy epic"],"photo-1517604931442-7e0c8ed2963c",["Aksi","Petualangan","Fantasi","Sci-fi","Superhero"],["Megah","Gelap","Heroik"]],
+["AI Podcast Studio","Podcast, host virtual, interview, talkshow.",["Podcast studio","Talkshow","Interview cinematic","Video podcast"],"photo-1478737270239-2f02b77fc618",["Edukasi","Bisnis","Hiburan","Diskusi","Cerita"],["Solo host","Dua pembicara","Panel"]],
+["Cerita Rakyat Indonesia","Legenda, sejarah, budaya Nusantara.",["Animasi 3D Nusantara","Ilustrasi dongeng","Cinematic realistis","Wayang modern"],"photo-1518709268805-4e9042af9f23",["Legenda","Mitos daerah","Sejarah","Cerita rakyat","Budaya"],["Jawa","Sumatra","Bali","Kalimantan","Sulawesi","Nusantara"]],
+["AI Objek Berbicara Studio","Objek, makanan, minuman, benda berbicara.",["Cute 3D","Cartoon","Clay","Realistis lucu"],"photo-1556911220-bff31c812dba",["Makanan","Minuman","Peralatan","Organ tubuh","Produk"],["Lucu","Informatif","Persuasif"]],
+["AI Konten Satisfying Studio","Miniatur, ASMR, restorasi, proses satisfying.",["Macro realistic","Miniatur craft","Stop motion","Timelapse"],"photo-1581578731548-c64695cc6952",["Restorasi","Membersihkan","Membangun miniatur","Memasak","Kerajinan"],["ASMR","Cepat timelapse","Slow satisfying"]],
+["Cerita Horor Viral","Horor, misteri, atmosfer, plot twist.",["Horror cinematic","Found footage","Dark animation","Psychological horror"],"photo-1518709268805-4e9042af9f23",["Rumah angker","Misteri desa","Urban legend","Hutan","Sekolah kosong"],["Misterius","Mencekam","Jumpscare ringan"]],
+["Affiliate Studio","Review, UGC, showcase, promosi produk.",["UGC natural","Review cinematic","Unboxing","Product showcase"],"photo-1523275335684-37898b6baf30",["Beauty","Gadget","Fashion","Home living","Makanan"],["Review jujur","Unboxing","Demo manfaat","Promo"]]
 ];
-let selected=0, stage=0, picks=[];
-const grid=document.getElementById("catalog");
-data.forEach((s,i)=>{
- const id=String(i+1).padStart(2,"0"), c=document.createElement("article"); c.className="card";
- c.innerHTML='<div class="photo"><img loading="lazy" alt="'+s[0]+'" src="https://images.unsplash.com/'+s[3]+'?auto=format&fit=crop&w=1200&q=85"><span class="num">'+id+'</span></div><h2>'+s[0]+'</h2><p class="desc">'+s[1]+'</p><div class="tags">'+s[2].map(t=>'<span>'+t+'</span>').join("")+'</div><button class="choose" type="button">Mulai Studio →</button>';
- c.querySelector("button").addEventListener("click",()=>openStudio(i)); grid.appendChild(c);
-});
-const presetSets=;
-function openStudio(i){
- selected=i; stage=0; picks=presetSets[i].map((f)=>f[1][0]);
- document.getElementById("studioName").textContent=data[i][0];
- document.getElementById("studioDesc").textContent=data[i][1]+" Pilih opsi yang tersedia; rekomendasi awal sudah dipilih otomatis.";
- document.getElementById("workspace").classList.add("open");
- renderWizard(); document.getElementById("workspace").scrollIntoView({behavior:"smooth",block:"start"});
-}
-function renderWizard(){
- const defs=presetSets[selected], bar=document.getElementById("stepbar"), host=document.getElementById("wizard");
- bar.innerHTML=defs.map((f,i)=>'<div class="stepdot '+(i===stage?'active':i<stage?'done':'')+'">STEP '+(i+1)+'</div>').join("");
- if(stage<defs.length){
-  const f=defs[stage];
-  host.innerHTML='<div class="step-title">'+(stage+1)+'. Pilih '+f[0]+'</div><p class="step-help">Pilih satu opsi. Rekomendasi otomatis sudah ditandai.</p><div class="option-grid" id="options"></div><span class="recommend">✦ Rekomendasi Izzuna: '+f[1][0]+'</span><div class="wizard-actions"><button class="choose secondary" id="back" type="button" '+(stage===0?'disabled':'')+'>← Kembali</button><button class="choose" id="next" type="button">'+(stage===defs.length-1?'Lihat Ringkasan →':'Lanjut →')+'</button></div>';
-  const options=host.querySelector("#options");
-  f[1].forEach(value=>{const b=document.createElement("button");b.type="button";b.className="option"+(picks[stage]===value?" selected":"");b.textContent=value;b.addEventListener("click",()=>{picks[stage]=value;renderWizard()});options.appendChild(b)});
-  host.querySelector("#back").addEventListener("click",()=>{if(stage>0){stage--;renderWizard()}});
-  host.querySelector("#next").addEventListener("click",()=>{stage++;renderWizard()});
- }else{
-  bar.innerHTML=defs.map((f,i)=>'<div class="stepdot done">✓ STEP '+(i+1)+'</div>').join("");
-  host.innerHTML='<div class="step-title">Periksa pilihan studio</div><p class="step-help">Semua pilihan sudah disiapkan. DNA proyek akan menjaga konsistensi produksi.</p><div class="result" id="summary"></div><label>Durasi video</label><select id="duration"><option>15 detik</option><option selected>30 detik</option><option>60 detik</option><option>90 detik</option></select><div class="wizard-actions"><button class="choose secondary" id="edit" type="button">← Ubah pilihan</button><button class="choose" id="launch" type="button">Mulai Produksi →</button></div>';
-  host.querySelector("#summary").textContent=defs.map((f,i)=>f[0]+": "+picks[i]).join("\\n");
-  host.querySelector("#edit").addEventListener("click",()=>{stage=defs.length-1;renderWizard()});
-  host.querySelector("#launch").addEventListener("click",launchProject);
- }
-}
-async function launchProject(){
- const result=document.getElementById("result"),defs=presetSets[selected];
- result.textContent="Menyiapkan proyek dan menyimpan pilihan ke DNA...";
- const choices=defs.map((f,i)=>f[0]+": "+picks[i]).join("; ");
- const args={studio_id:String(selected+1).padStart(2,"0"),idea:"Buatkan konsep terbaik secara otomatis. Pengaturan pilihan: "+choices,duration:document.getElementById("duration").value,visual_style:picks.join(" / ")};
- try{
-  const r=await app.callServerTool({name:"start_project",arguments:args});
-  const output=r.content?.filter(x=>x.type==="text").map(x=>x.text).join("\\n")||JSON.stringify(r.structuredContent||r,null,2);
-  result.innerHTML="";const pre=document.createElement("pre");pre.className="result";pre.textContent=output;result.appendChild(pre);
- }catch(err){result.textContent="Gagal memulai proyek: "+(err.message||String(err));}
-}
-app.ontoolresult=(result)=>{
- const cards=result.structuredContent?.studios;
- if(Array.isArray(cards)&&grid.children.length===0){ /* catalog is already rendered from local studio data */ }
-};
-app.connect().catch(err=>{document.getElementById("result").textContent="Koneksi aplikasi belum tersedia: "+(err.message||String(err));});
+let selected=0,step=0,choices=[];
+const $=id=>document.getElementById(id);
+studios.forEach((s,i)=>{const card=document.createElement("article");card.className="card";card.innerHTML='<div class="photo"><img loading="lazy" alt="" src="https://images.unsplash.com/'+s[3]+'?auto=format&fit=crop&w=1200&q=85"><span class="num">'+String(i+1).padStart(2,"0")+'</span></div><h2>'+s[0]+'</h2><p class="desc">'+s[1]+'</p><div class="tags">'+s[2].slice(0,4).map(x=>'<span>'+x+'</span>').join("")+'</div><button class="choose">Mulai Studio →</button>';card.querySelector("button").onclick=()=>openStudio(i);$("catalog").appendChild(card)});
+function openStudio(i){selected=i;step=0;choices=[studios[i][2][0],studios[i][4][0],studios[i][5][0]];$("studioName").textContent=String(i+1).padStart(2,"0")+" · "+studios[i][0];$("studioDesc").textContent=studios[i][1]+" Pilih opsi; rekomendasi telah dipilih otomatis.";$("workspace").classList.add("open");$("result").innerHTML="";render();$("workspace").scrollIntoView({behavior:"smooth"});}
+function render(){const s=studios[selected],labels=["Gaya visual","Tema/jenis konten","Nuansa produksi"],sets=[s[2],s[4],s[5]];$("stepbar").innerHTML=labels.map((x,i)=>'<div class="stepdot '+(i===step?"active":i<step?"done":"")+'">STEP '+(i+1)+'</div>').join("");if(step<3){$("wizard").innerHTML='<h3>'+(step+1)+'. Pilih '+labels[step]+'</h3><p class="help">Pilih satu. Kamu bisa kembali dan mengubah pilihan.</p><div class="options" id="options"></div><div class="actions"><button class="choose secondary" id="back" '+(step===0?"disabled":"")+'>← Kembali</button><button class="choose" id="next">Lanjut →</button></div>';sets[step].forEach(v=>{const b=document.createElement("button");b.className="option"+(choices[step]===v?" selected":"");b.textContent=v;b.onclick=()=>{choices[step]=v;render()};$("options").appendChild(b)});$("back").onclick=()=>{if(step>0){step--;render()}};$("next").onclick=()=>{step++;render()};}else{$("wizard").innerHTML='<h3>4. Durasi dan format</h3><p class="help">Pilih durasi. Sistem menyesuaikan jumlah scene dan menjaga DNA proyek.</p><label>Durasi video</label><select id="duration"><option>15 detik</option><option selected>30 detik</option><option>60 detik</option><option>90 detik</option><option>3 menit</option></select><label>Rasio video</label><select id="ratio"><option>9:16 · TikTok/Reels/Shorts</option><option>16:9 · YouTube/Film</option><option>1:1 · Feed</option></select><div class="actions"><button class="choose secondary" id="back">← Kembali</button><button class="choose" id="launch">Buat Prompt & DNA →</button></div>';$("back").onclick=()=>{step=2;render()};$("launch").onclick=launch;}}
+function makePrompts(duration,ratio){const s=studios[selected],dna="PROJECT DNA LOCK: Maintain the exact same main character identity, face, age, body proportions, hairstyle, outfit, accessories, color palette, art direction, world, location logic and visual style in every shot. Keep props and screen direction consistent. No character redesign, no wardrobe changes, no morphing, no extra fingers, no duplicate subjects, no text artifacts. Aspect ratio "+ratio+". Duration "+duration+".";
+const idea="Studio: "+s[0]+". Style: "+choices[0]+". Tema: "+choices[1]+". Nuansa: "+choices[2]+". Buat konsep lengkap otomatis tanpa meminta pengguna menulis prompt.";
+const t2i="Create a polished production-ready keyframe for "+idea+" Show one clear hero subject and a readable cinematic composition. Define the subject, expression/action, environment, foreground/background, lighting, color palette, materials, lens, camera angle and depth of field. Premium professional quality. "+dna;
+const i2v="Animate the supplied reference image into a coherent cinematic shot. Preserve the exact subject design and all visual details from the input frame. Motion: natural purposeful movement matching "+choices[1]+". Add subtle environmental motion, realistic physics, stable anatomy and smooth temporal consistency. Camera: controlled cinematic movement, no sudden cuts unless requested. Start from the exact reference frame and end on a visually coherent frame suitable for the next shot. No identity drift, flicker, warping, morphing, new objects or unwanted text. "+dna;
+return {dna,t2i,i2v,idea};}
+async function launch(){const duration=$("duration").value,ratio=$("ratio").value,p=makePrompts(duration,ratio),result=$("result");result.innerHTML="<p>Menyiapkan proyek dan menyimpan pilihan ke DNA...</p>";const notes="Pilihan preset: "+choices.join(" | ")+"; Rasio: "+ratio+"; Prompt Text-to-Image: "+p.t2i+"; Prompt Image-to-Video: "+p.i2v+"; "+p.dna;try{const r=await app.callServerTool({name:"start_project",arguments:{studio_id:String(selected+1).padStart(2,"0"),idea:p.idea,duration,visual_style:choices[0],reference_notes:notes}});const output=r.content?.filter(x=>x.type==="text").map(x=>x.text).join("\n")||JSON.stringify(r.structuredContent||r,null,2);result.innerHTML="";const status=document.createElement("pre");status.className="result";status.textContent="PROYEK TERSIMPAN\n"+output;result.appendChild(status);addPrompt("DNA KARAKTER & KONTINUITAS",p.dna);addPrompt("PROMPT TEXT-TO-IMAGE",p.t2i);addPrompt("PROMPT IMAGE-TO-VIDEO",p.i2v);const note=document.createElement("p");note.className="help";note.textContent="Salin prompt ke generator gambar/video pilihanmu. MCP ini menyusun prompt dan menyimpan brief; render media memerlukan layanan generator yang terhubung.";result.appendChild(note);}catch(e){result.textContent="Koneksi tool gagal: "+(e.message||String(e))+"\nPrompt tetap dibuat lokal: "+p.t2i+"\n\n"+p.i2v;}}
+function addPrompt(title,value){const box=document.createElement("section");box.className="promptbox";const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.textContent=value;const b=document.createElement("button");b.className="copy";b.textContent="Salin prompt";b.onclick=async()=>{try{await navigator.clipboard.writeText(value);b.textContent="Tersalin ✓"}catch{b.textContent="Pilih teks untuk menyalin"}};box.append(h,p,b);$("result").appendChild(box);}
+app.connect().catch(()=>{});
 </script></body></html>

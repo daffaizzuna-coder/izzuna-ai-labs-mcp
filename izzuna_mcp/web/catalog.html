@@ -36,7 +36,7 @@ header p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 auto;max-wid
 <body>
 <header><div class="brand"><b>✦</b> IZZUNA LABS ID</div><h1>12 Studio Kreatif untuk Produksi Konten AI</h1><p>Pilih studio untuk membuka ruang kerja kreatif. Setiap studio punya alur kerja khusus.</p></header>
 <section class="grid" id="catalog"></section>
-<section class="workspace" id="workspace"><h2 id="studioName">Ruang Kerja Studio</h2><p id="studioDesc"></p><form id="projectForm"><label for="idea">Ide proyek</label><textarea id="idea" rows="3" required placeholder="Ceritakan konten yang ingin kamu buat..."></textarea><label for="duration">Durasi</label><select id="duration"><option>15 detik</option><option selected>30 detik</option><option>60 detik</option><option>90 detik</option></select><label for="style">Gaya visual</label><select id="style"><option>Sinematik profesional</option><option>Realistis</option><option>Animasi 3D</option><option>Dokumenter</option><option>Komedi</option><option>Horor atmosferik</option></select><button class="choose" type="submit">Mulai Proyek</button></form><div id="result"></div></section>
+<section class="workspace" id="workspace"><h2 id="studioName">Ruang Kerja Studio</h2><p id="studioDesc"></p><form id="projectForm"><div id="presetFields"></div><label for="idea">Ide tambahan (opsional)</label><textarea id="idea" rows="2" placeholder="Boleh dikosongkan — studio sudah punya pengaturan siap pakai."></textarea><label for="duration">Durasi</label><select id="duration"><option>15 detik</option><option selected>30 detik</option><option>60 detik</option><option>90 detik</option></select><label for="style">Gaya visual utama</label><select id="style"><option>Sesuai preset studio</option><option>Sinematik profesional</option><option>Realistis</option><option>Animasi 3D</option><option>Dokumenter</option><option>Komedi</option><option>Horor atmosferik</option></select><button class="choose" type="submit">Mulai Proyek →</button></form><div id="result"></div></section>
 <p class="hint">Imagine · Create · Produce — pilih kartu untuk memulai.</p>
 <script type="module">
 import { App } from "https://esm.sh/@modelcontextprotocol/ext-apps@1/app-with-deps";
@@ -62,13 +62,29 @@ data.forEach((s,i)=>{
  c.innerHTML='<div class="photo"><img loading="lazy" alt="'+s[0]+'" src="https://images.unsplash.com/'+s[3]+'?auto=format&fit=crop&w=1200&q=85"><span class="num">'+id+'</span></div><h2>'+s[0]+'</h2><p class="desc">'+s[1]+'</p><div class="tags">'+s[2].map(t=>'<span>'+t+'</span>').join("")+'</div><button class="choose" type="button">Mulai Studio →</button>';
  c.querySelector("button").addEventListener("click",()=>openStudio(i)); grid.appendChild(c);
 });
+const presetSets=[
+ [["Jenis animasi",["Clay Animation","3D Pixar-style","Anime","Animasi 2D","Stop Motion"]],["Jenis cerita",["Dongeng","Petualangan","Komedi","Edukasi","Persahabatan"]],["Karakter",["Anak-anak","Hewan lucu","Karakter Nusantara","Fantasi","Bebas otomatis"]]],
+ [["Nuansa visual",["Film Hollywood","Dokumenter realistis","Travel cinematic","Sejarah dramatis"]],["Subjek",["Manusia","Alam","Kota","Kendaraan","Sejarah"]],["Gerak kamera",["Dolly","Drone","Tracking","Close-up","Otomatis"]]],
+ [["Jenis iklan",["Produk","Makanan","Properti","Otomotif","Jasa"]],["Format",["Story vertical","Feed square","Landscape"]],["Gaya",["Premium","Minimalis","Enerjik","Storytelling"]]],
+ [["Konten",["PPDB","Profil sekolah","Edukasi","Kegiatan sekolah"]],["Target",["Orang tua","Siswa SD","Siswa SMP","Siswa SMA","Umum"]],["Gaya",["Inspiratif","Ceria","Formal","Dokumenter"]]],
+ [["Genre",["Romantis","Drama sekolah","Keluarga","Intrik","Komedi romantis"]],["Latar",["Sekolah","Kampus","Kota modern","Keluarga"]],["Episode",["1 episode","3 episode","5 episode"]]],
+ [["Genre film",["Aksi","Fantasi","Petualangan","Sci-fi","Superhero"]],["Skala",["Pendek","Trailer epik","Film serial"]],["Visual",["Blockbuster","Dark cinematic","Epic fantasy"]]],
+ [["Format",["Podcast interview","Talkshow","Solo host","Podcast edukasi"]],["Host",["Pria","Wanita","Dua host","Host karakter"]],["Suasana",["Santai","Profesional","Lucu","Inspiratif"]]],
+ [["Tema",["Legenda Nusantara","Cerita rakyat","Sejarah lokal","Mitos daerah"]],["Gaya",["Animasi 3D","Wayang modern","Sinematik realistis","Buku cerita"]],["Bahasa",["Bahasa Indonesia","Jawa","Bahasa daerah + Indonesia"]]],
+ [["Jenis objek",["Makanan","Minuman","Organ tubuh","Benda sehari-hari"]],["Kepribadian",["Lucu","Ceria","Bijak","Dramatis"]],["Suara",["Anak-anak","Dewasa pria","Dewasa wanita"]]],
+ [["Jenis video",["ASMR","Miniatur","Restorasi","Time-lapse","Proses memuaskan"]],["Objek",["Rumah","Makanan","Kendaraan","Kerajinan"]],["Tempo",["Lambat detail","Normal","Timelapse cepat"]]],
+ [["Subgenre",["Horor mistis","Psikologis","Urban legend","Thriller misteri"]],["Lokasi",["Rumah tua","Sekolah","Hutan","Desa","Kota"]],["Intensitas",["Misterius","Menegangkan","Sangat seram"]]],
+ [["Jenis konten",["Review produk","UGC","Unboxing","Demo produk","Affiliate storytelling"]],["Platform",["TikTok","Reels","Shorts","Marketplace"]],["Gaya host",["Natural","Antusias","Premium","Jujur informatif"]]]
+];
 function openStudio(i){
  selected=i; document.getElementById("studioName").textContent=data[i][0]; document.getElementById("studioDesc").textContent=data[i][1];
+ const fields=document.getElementById("presetFields"); fields.innerHTML="";
+ presetSets[i].forEach((f,n)=>{const label=document.createElement("label");label.textContent=f[0];const select=document.createElement("select");select.id="preset"+n;f[1].forEach((v,j)=>{const op=document.createElement("option");op.textContent=v;op.value=v;select.appendChild(op)});fields.append(label,select);});
  document.getElementById("workspace").classList.add("open"); document.getElementById("workspace").scrollIntoView({behavior:"smooth",block:"start"});
 }
 document.getElementById("projectForm").addEventListener("submit",async e=>{
  e.preventDefault(); const result=document.getElementById("result"); result.textContent="Menyiapkan brief proyek...";
- const args={studio_id:String(selected+1).padStart(2,"0"),idea:document.getElementById("idea").value,duration:document.getElementById("duration").value,visual_style:document.getElementById("style").value};
+ const choices=[...document.querySelectorAll("#presetFields select")].map(x=>x.previousSibling.textContent+": "+x.value).join("; "); const extra=document.getElementById("idea").value.trim(); const args={studio_id:String(selected+1).padStart(2,"0"),idea:(extra||"Buatkan konsep terbaik secara otomatis")+" | Pengaturan siap pakai: "+choices,duration:document.getElementById("duration").value,visual_style:document.getElementById("style").value};
  try{
   const r=await app.callServerTool({name:"start_project",arguments:args});
   const text=r.content?.filter(x=>x.type==="text").map(x=>x.text).join("\\n")||JSON.stringify(r.structuredContent||r,null,2);

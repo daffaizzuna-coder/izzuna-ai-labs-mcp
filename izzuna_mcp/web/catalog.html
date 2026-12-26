@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--p:#5420bd;--p2:#7c3aed;--ink:#211638;--muted:#716b80}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:linear-gradient(145deg,#f8f5ff,#eee7ff);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+header{text-align:center;padding:12px 8px 22px}.brand{font-size:13px;font-weight:900;letter-spacing:2px;color:#6832c3}.brand b{display:inline-grid;place-items:center;background:linear-gradient(135deg,#28d9ff,#9253ff);color:#fff;border-radius:12px;width:30px;height:30px;margin-right:8px}h1{font-size:clamp(22px,4vw,30px);margin:10px 0 6px}header p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 auto;max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:#fff;border:1px solid #e8e0f5;border-radius:18px;padding:10px;box-shadow:0 7px 22px #48208012;min-width:0}.photo{height:124px;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(130deg,#5220bc,#9d78ed)}.photo img{width:100%;height:100%;object-fit:cover;display:block}.num{position:absolute;top:9px;left:9px;background:#5d21c9;color:#fff;border:2px solid #ffffff88;border-radius:10px;padding:5px 9px;font-weight:900}.card h2{font-size:16px;margin:12px 4px 5px}.desc{font-size:12px;line-height:1.5;color:var(--muted);margin:0 4px 10px;min-height:36px}.tags{display:flex;flex-wrap:wrap;gap:5px;margin:0 4px 12px}.tags span{font-size:10px;background:#f3edff;color:#6030a7;padding:5px 8px;border-radius:30px}.choose{border:0;border-radius:24px;background:linear-gradient(90deg,#5420bd,#8b42e9);color:white;font-weight:800;padding:11px 12px;width:100%;cursor:pointer}.workspace{display:none;background:#fff;border:1px solid #e6def3;border-radius:18px;padding:18px;margin-top:16px}.workspace.open{display:block}.workspace h2{margin:0 0 5px}.workspace p{color:var(--muted);font-size:13px}.workspace label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}.workspace textarea,.workspace select{width:100%;padding:11px;border:1px solid #ddd3ee;border-radius:10px;font:inherit}.workspace button{margin-top:12px}.result{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f1ff;padding:12px;border-radius:10px;font-size:12px}.hint{text-align:center;font-size:11px;color:#81788f;margin:18px 0 4px}
+</style></head>
+<body>
+<header><div class="brand"><b>✦</b> IZZUNA LABS ID</div><h1>12 Studio Kreatif untuk Produksi Konten AI</h1><p>Pilih studio untuk membuka ruang kerja kreatif. Setiap studio punya alur kerja khusus.</p></header>
+<section class="grid" id="catalog"></section>
+<section class="workspace" id="workspace"><h2 id="studioName">Ruang Kerja Studio</h2><p id="studioDesc"></p><form id="projectForm"><label for="idea">Ide proyek</label><textarea id="idea" rows="3" required placeholder="Ceritakan konten yang ingin kamu buat..."></textarea><label for="duration">Durasi</label><select id="duration"><option>15 detik</option><option selected>30 detik</option><option>60 detik</option><option>90 detik</option></select><label for="style">Gaya visual</label><select id="style"><option>Sinematik profesional</option><option>Realistis</option><option>Animasi 3D</option><option>Dokumenter</option><option>Komedi</option><option>Horor atmosferik</option></select><button class="choose" type="submit">Mulai Proyek</button></form><div id="result"></div></section>
+<p class="hint">Imagine · Create · Produce — pilih kartu untuk memulai.</p>
+<script>
+const data=[
+["AI Animasi Cerita Kita","Animasi 3D, karakter, cerita, dan storyboard.",["3D Pixar","Clay Animation","Karakter"],"photo-1485846234645-a62644f84728"],
+["AI Realistic Cinematic Generator","Video realistis sinematik dengan visual profesional.",["Profesi","Travel","Sejarah"],"photo-1478720568477-152d9b164e26"],
+["AI Iklan Storyboard Generator","Iklan produk, bisnis, dan storyboard promosi.",["Produk","Makanan","Properti"],"photo-1558655146-9f40138edfeb"],
+["Video PPDB & Edukasi","Promosi sekolah, PPDB, profil, dan edukasi.",["Promosi","Sekolah","Profil"],"photo-1509062522246-3755977927d7"],
+["C-Drama Creator Elite","Drama romantis, intrik, dan karakter konsisten.",["C-Drama","Romantis","Storyline"],"photo-1518837695005-2083093ee35b"],
+["AI Film Blockbuster Studio Pro","Film skala besar, aksi, fantasi, dan petualangan.",["Film","Aksi","VFX"],"photo-1517604931442-7e0c8ed2963c"],
+["AI Podcast Studio","Podcast AI, host virtual, wawancara, dan talkshow.",["Podcast","Interview","Diskusi"],"photo-1478737270239-2f02b77fc618"],
+["Cerita Rakyat Indonesia","Legenda, sejarah, dan budaya Nusantara.",["Legenda","Budaya","Edukasi"],"photo-1518709268805-4e9042af9f23"],
+["AI Objek Berbicara Studio","Objek bicara: makanan, minuman, dan benda.",["Objek","Makanan","Minuman"],"photo-1556911220-bff31c812dba"],
+["AI Konten Satisfying Studio","Miniatur, ASMR, restorasi, dan time-lapse.",["Miniatur","Restorasi","ASMR"],"photo-1581578731548-c64695cc6952"],
+["Cerita Horor Viral","Cerita horor, misteri, dan atmosfer mencekam.",["Horor","Misteri","Plot Twist"],"photo-1518709268805-4e9042af9f23"],
+["Affiliate Studio","Review produk, UGC, showcase, dan promosi.",["Review","UGC","Promosi"],"photo-1523275335684-37898b6baf30"]
+];
+let selected=0;
+const grid=document.getElementById("catalog");
+data.forEach((s,i)=>{const id=String(i+1).padStart(2,"0");const c=document.createElement("article");c.className="card";c.innerHTML='<div class="photo"><img loading="lazy" alt="" src="https://images.unsplash.com/'+s[3]+'?auto=format&fit=crop&w=900&q=75"><span class="num">'+id+'</span></div><h2>'+s[0]+'</h2><p class="desc">'+s[1]+'</p><div class="tags">'+s[2].map(t=>'<span>'+t+'</span>').join("")+'</div><button class="choose" type="button">Mulai Studio →</button>';c.querySelector("button").addEventListener("click",()=>openStudio(i));grid.appendChild(c)});
+function openStudio(i){selected=i;document.getElementById("studioName").textContent=data[i][0];document.getElementById("studioDesc").textContent=data[i][1];document.getElementById("workspace").classList.add("open");document.getElementById("workspace").scrollIntoView({behavior:"smooth",block:"start"})}
+document.getElementById("projectForm").addEventListener("submit",async e=>{e.preventDefault();const result=document.getElementById("result");result.innerHTML="<p>Menyiapkan ruang proyek...</p>";const args={studio_id:String(selected+1).padStart(2,"0"),idea:document.getElementById("idea").value,duration:document.getElementById("duration").value,visual_style:document.getElementById("style").value};try{if(window.openai&&typeof window.openai.callTool==="function"){const r=await window.openai.callTool("start_project",args);result.innerHTML='<h3>Brief proyek siap</h3><pre class="result">'+JSON.stringify(r.structuredContent||r,null,2)+'</pre>'}else{result.innerHTML='<p class="result">Studio dipilih: '+data[selected][0]+'\nIde: '+args.idea+'\nDurasi: '+args.duration+'\nGaya: '+args.visual_style+'\n\nKirim detail ini ke chat untuk melanjutkan workflow proyek.</p>'}}catch(err){result.innerHTML='<p class="result">Tidak dapat memanggil tool: '+String(err.message||err)+'</p>'}});
+</script></body></html>

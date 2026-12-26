@@ -1,6 +1,7 @@
 from pathlib import Path
 import os
 import json
+import sqlite3
 import uuid
 from typing import Optional
 from mcp.server import MCPServer
@@ -76,6 +77,33 @@ def build_dna(studio, brief):
             "continuity_status":"DNA dibuat; detail yang belum dipilih memakai default studio sampai dikunci."}
 SESSIONS = {}
 
+DB_PATH = Path(os.getenv('IZZUNA_DB_PATH', str(Path(__file__).resolve().parent.parent / 'data' / 'izzuna.sqlite3')))
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+def init_project_store():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute('CREATE TABLE IF NOT EXISTS projects (session_id TEXT PRIMARY KEY, payload TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)')
+        rows = conn.execute('SELECT session_id, payload FROM projects').fetchall()
+    for session_id, payload in rows:
+        try:
+            SESSIONS[session_id] = json.loads(payload)
+        except (TypeError, json.JSONDecodeError):
+            continue
+
+def save_session(session_id):
+    payload = json.dumps(SESSIONS[session_id], ensure_ascii=False)
+    with sqlite3.connect(DB_PATH, timeout=15) as conn:
+        conn.execute('INSERT INTO projects(session_id,payload,updated_at) VALUES(?,?,CURRENT_TIMESTAMP) ON CONFLICT(session_id) DO UPDATE SET payload=excluded.payload, updated_at=CURRENT_TIMESTAMP', (session_id, payload))
+        conn.commit()
+
+def delete_session(session_id):
+    SESSIONS.pop(session_id, None)
+    with sqlite3.connect(DB_PATH, timeout=15) as conn:
+        conn.execute('DELETE FROM projects WHERE session_id=?', (session_id,))
+        conn.commit()
+
+init_project_store()
+
 def find_studio(studio_id: str):
     sid = str(studio_id).zfill(2)
     for item in STUDIOS:
@@ -98,6 +126,7 @@ def start(studio_id: str, idea: str, duration: str = "30 detik",
     brief["project_id"] = session_id
     dna = build_dna(studio, brief)
     SESSIONS[session_id] = {"studio": studio, "brief": brief, "answers": [], "dna": dna}
+    save_session(session_id)
     return {
         "brand": APP_NAME, "session_id": session_id, "studio": studio,
         "stage": "Creative Brief", "brief": brief, "project_dna": dna,
@@ -135,6 +164,7 @@ def continue_project(session_id: str, answer: str) -> dict:
     if not state:
         return {"error": "Sesi tidak ditemukan. Mulai proyek baru dengan start_project."}
     state["answers"].append(answer)
+    save_session(session_id)
     return {
         "brand": APP_NAME, "session_id": session_id, "studio": state["studio"],
         "answers_recorded": len(state["answers"]), "latest_answer": answer,
@@ -143,6 +173,17 @@ def continue_project(session_id: str, answer: str) -> dict:
     }
 
 
+@mcp.tool()
+def list_saved_projects() -> dict:
+    """Menampilkan daftar proyek yang tersimpan permanen."""
+    return {"count": len(SESSIONS), "projects": [{"session_id": sid, "studio": state.get("studio"), "idea": state.get("brief", {}).get("idea")} for sid, state in SESSIONS.items()]}
+
+@mcp.tool()
+def delete_saved_project(session_id: str) -> dict:
+    """Menghapus proyek tersimpan."""
+    if session_id not in SESSIONS: return {"error": "Proyek tidak ditemukan."}
+    delete_session(session_id)
+    return {"deleted": True, "session_id": session_id}
 @mcp.tool()
 def get_project_dna(session_id: str) -> dict:
     """Mengambil DNA karakter, visual, cerita, dan kontinuitas proyek."""

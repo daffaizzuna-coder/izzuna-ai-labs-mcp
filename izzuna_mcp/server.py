@@ -155,7 +155,7 @@ CATALOG_URI = "ui://izzuna/catalog-v1.html"
     meta={
         "ui": {
             "prefersBorder": True,
-            "resourceDomains": ["https://images.unsplash.com"],
+            "csp": {"resourceDomains": ["https://images.unsplash.com"]},
         },
         "openai/widgetCSP": {
             "resource_domains": ["https://images.unsplash.com"],

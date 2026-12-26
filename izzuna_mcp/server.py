@@ -77,8 +77,21 @@ def build_dna(studio, brief):
             "continuity_status":"DNA dibuat; detail yang belum dipilih memakai default studio sampai dikunci."}
 SESSIONS = {}
 
-DB_PATH = Path(os.getenv('IZZUNA_DB_PATH', str(Path(__file__).resolve().parent.parent / 'data' / 'izzuna.sqlite3')))
-DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+# Hostless mounts the application directory read-only. Use its configured
+# persistent volume when supplied; otherwise use writable temporary storage.
+_CONFIGURED_DB_PATH = os.getenv("IZZUNA_DB_PATH")
+DB_PATH = Path(_CONFIGURED_DB_PATH) if _CONFIGURED_DB_PATH else Path("/tmp/izzuna_data/izzuna.sqlite3")
+try:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(DB_PATH, timeout=15) as _db_check:
+        _db_check.execute("SELECT 1")
+except (OSError, sqlite3.Error) as _db_error:
+    if DB_PATH != Path("/tmp/izzuna_data/izzuna.sqlite3"):
+        print(f"WARNING: IZZUNA_DB_PATH is not writable ({_db_error}); using temporary /tmp storage.")
+        DB_PATH = Path("/tmp/izzuna_data/izzuna.sqlite3")
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    else:
+        raise
 
 def init_project_store():
     with sqlite3.connect(DB_PATH) as conn:

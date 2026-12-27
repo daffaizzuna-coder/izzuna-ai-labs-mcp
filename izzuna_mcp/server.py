@@ -141,13 +141,13 @@ def start(studio_id: str, idea: str, duration: str = "30 detik",
 
 @mcp.tool()
 def list_studios() -> dict:
-    """Menampilkan katalog lengkap 12 studio Izzuna AI Labs."""
+    """Menampilkan katalog lengkap 30 studio Izzuna AI Labs."""
     return {"brand": APP_NAME, "count": len(STUDIOS),
             "studios": [find_studio(a) for a, _, _ in STUDIOS]}
 
 @mcp.tool()
 def get_studio_details(studio_id: str) -> dict:
-    """Melihat detail studio. studio_id harus 01 sampai 12."""
+    """Melihat detail studio. studio_id harus 01 sampai 30."""
     return find_studio(studio_id)
 
 @mcp.tool()
@@ -155,7 +155,7 @@ def start_project(studio_id: str, idea: str, duration: str = "30 detik",
                   visual_style: str = "Sinematik profesional",
                   target_generator: str = "Belum ditentukan",
                   reference_notes: str = "") -> dict:
-    """Memulai proyek. Isi studio_id 01-12 dan jelaskan ide proyek."""
+    """Memulai proyek. Isi studio_id 01-30 dan jelaskan ide proyek."""
     if len(idea.strip()) < 3:
         raise ValueError("Jelaskan ide proyek minimal 3 karakter.")
     return start(studio_id, idea, duration, visual_style, target_generator, reference_notes)
@@ -247,7 +247,7 @@ apps.add_html_resource(
     (WEB_DIR / "catalog.html").read_text(encoding="utf-8"),
     name="Katalog Visual Izzuna Labs",
     title="30 Studio Kreatif IZZUNA LABS ID",
-    description="Katalog visual 12 studio kreatif dengan gambar dan tombol pilihan.",
+    description="Katalog visual 30 studio kreatif dengan gambar dan tombol pilihan.",
     csp=ResourceCsp(resource_domains=['https://images.unsplash.com', 'https://esm.sh'], connect_domains=['https://esm.sh']),
     prefers_border=True,
 )
@@ -257,13 +257,13 @@ apps.add_html_resource(
     visibility=["model", "app"],
     name="show_studio_catalog",
     title="Tampilkan Katalog Studio Izzuna",
-    description="Tampilkan katalog visual 12 studio Izzuna Labs dengan gambar dan pilihan studio.",
+    description="Tampilkan katalog visual 30 studio Izzuna Labs dengan gambar dan pilihan studio.",
 )
 def show_studio_catalog() -> dict:
-    """Tampilkan katalog 12 studio kreatif dalam bentuk kartu visual."""
+    """Tampilkan katalog 30 studio kreatif dalam bentuk kartu visual."""
     return {
         "brand": APP_NAME,
-        "title": "12 Studio Kreatif IZZUNA LABS ID",
+        "title": "30 Studio Kreatif IZZUNA LABS ID",
         "studios": [find_studio(sid) for sid, _, _ in STUDIOS],
         "instruction": "Pilih salah satu studio untuk memulai proyek kreatif."
     }

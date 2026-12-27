@@ -16,7 +16,7 @@ apps = Apps()
 mcp = MCPServer(
     APP_NAME,
     instructions=(
-        "Izzuna AI Labs adalah AI Creative Production Studio dengan 12 studio. "
+        "Izzuna AI Labs adalah AI Creative Production Studio dengan 30 studio. "
         "Gunakan tools studio untuk membantu pengguna mengembangkan ide menjadi brief, "
         "storyboard, prompt gambar/video, arahan audio, dan quality control. "
         "Tools menghasilkan materi teks dan kerangka produksi; jangan mengklaim telah "
@@ -25,20 +25,9 @@ mcp = MCPServer(
     extensions=[apps],
 )
 
-STUDIOS = [
-    ("01","AI Animasi Cerita Kita","Video animasi 3D, desain karakter, cerita animasi, dan storyboard."),
-    ("02","AI Realistic Cinematic Generator","Video realistis sinematik dengan karakter, profesi, travel, dan sejarah."),
-    ("03","AI Iklan Storyboard Generator","Video iklan, poster, dan storyboard untuk produk, makanan, properti, dan otomotif."),
-    ("04","Video PPDB & Edukasi","Video promosi sekolah, PPDB, profil pendidikan, dan konten edukasi."),
-    ("05","C-Drama Creator Elite","Drama romantis, cerita fiksi, intrik, dan karakter konsisten."),
-    ("06","AI Film Blockbuster Studio Pro","Film AI skala besar, aksi, fantasi, petualangan, dan VFX."),
-    ("07","AI Podcast Studio","Podcast AI, host virtual, wawancara, talkshow, dan klip pendek."),
-    ("08","Cerita Rakyat Indonesia","Cerita rakyat, legenda, sejarah, dan budaya Nusantara."),
-    ("09","AI Objek Berbicara Studio","Karakter objek yang berbicara, termasuk makanan, minuman, dan benda."),
-    ("10","AI Konten Satisfying Studio","Video miniatur, ASMR, time-lapse, restorasi, dan proses satisfying."),
-    ("11","Cerita Horor Viral","Video horor realistis, misteri, atmosfer seram, dan plot twist."),
-    ("12","Affiliate Studio","Video affiliate, review produk, UGC, showcase, dan promosi."),
-]
+STUDIO_CATALOG = json.loads((Path(__file__).parent / "studios.json").read_text(encoding="utf-8"))
+STUDIOS = [(item["id"], item["name"], item["description"]) for item in STUDIO_CATALOG]
+STUDIO_BY_ID = {item["id"]: item for item in STUDIO_CATALOG}
 
 MASTER_DNA = """IZZUNA LABS ID — MASTER CREATIVE DNA
 Use Bahasa Indonesia by default. Preserve approved character identity, face, age, proportions, wardrobe, accessories, personality, voice traits and relationships across scenes.
@@ -69,7 +58,7 @@ STUDIO_DNA = {
 }
 
 def build_dna(studio, brief):
-    profile = STUDIO_DNA[studio["id"]]
+    profile = STUDIO_DNA.get(studio["id"], {"default_style": "Sinematik profesional", "defaults": {"workflow": studio.get("category", "Kreatif")}})
     return {"dna_version":"1.0","project_id":brief.get("project_id"),"studio":studio,
             "master_rules":MASTER_DNA,"studio_profile":profile,
             "approved_choices":{"idea":brief.get("idea"),"duration":brief.get("duration"),
@@ -122,8 +111,8 @@ def find_studio(studio_id: str):
     sid = str(studio_id).zfill(2)
     for item in STUDIOS:
         if item[0] == sid:
-            return {"id": item[0], "name": item[1], "purpose": item[2]}
-    raise ValueError("Studio tidak ditemukan. Gunakan ID 01 sampai 12.")
+            return {"id": item[0], "name": item[1], "purpose": item[2], **{k: v for k, v in STUDIO_BY_ID[item[0]].items() if k not in ("id", "name", "description")}}
+    raise ValueError("Studio tidak ditemukan. Gunakan ID 01 sampai 30.")
 
 def start(studio_id: str, idea: str, duration: str = "30 detik",
           style: str = "Sinematik profesional", target_generator: str = "Belum ditentukan",
@@ -154,7 +143,7 @@ def start(studio_id: str, idea: str, duration: str = "30 detik",
 def list_studios() -> dict:
     """Menampilkan katalog lengkap 12 studio Izzuna AI Labs."""
     return {"brand": APP_NAME, "count": len(STUDIOS),
-            "studios": [{"id": a, "name": b, "purpose": c} for a,b,c in STUDIOS]}
+            "studios": [find_studio(a) for a, _, _ in STUDIOS]}
 
 @mcp.tool()
 def get_studio_details(studio_id: str) -> dict:
@@ -249,7 +238,7 @@ for sid, name, purpose in STUDIOS:
     mcp.tool()(make_studio_tool(sid, name, purpose))
 
 
-# MCP App UI: katalog visual 12 studio di dalam ChatGPT.
+# MCP App UI: katalog visual 30 studio di dalam ChatGPT.
 CATALOG_URI = "ui://izzuna/catalog-v1.html"
 WEB_DIR = Path(__file__).parent / "web"
 
@@ -257,7 +246,7 @@ apps.add_html_resource(
     CATALOG_URI,
     (WEB_DIR / "catalog.html").read_text(encoding="utf-8"),
     name="Katalog Visual Izzuna Labs",
-    title="12 Studio Kreatif IZZUNA LABS ID",
+    title="30 Studio Kreatif IZZUNA LABS ID",
     description="Katalog visual 12 studio kreatif dengan gambar dan tombol pilihan.",
     csp=ResourceCsp(resource_domains=['https://images.unsplash.com', 'https://esm.sh'], connect_domains=['https://esm.sh']),
     prefers_border=True,
@@ -275,10 +264,7 @@ def show_studio_catalog() -> dict:
     return {
         "brand": APP_NAME,
         "title": "12 Studio Kreatif IZZUNA LABS ID",
-        "studios": [
-            {"id": sid, "name": name, "description": purpose}
-            for sid, name, purpose in STUDIOS
-        ],
+        "studios": [find_studio(sid) for sid, _, _ in STUDIOS],
         "instruction": "Pilih salah satu studio untuk memulai proyek kreatif."
     }
 

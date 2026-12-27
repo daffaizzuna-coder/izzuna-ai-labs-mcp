@@ -151,6 +151,12 @@ def get_studio_details(studio_id: str) -> dict:
     return find_studio(studio_id)
 
 @mcp.tool()
+def open_studio(studio_id: str) -> dict:
+    """Membuka ruang kerja studio dan menampilkan tahapan workflow sebelum proyek dimulai."""
+    studio = find_studio(studio_id)
+    return {"brand": APP_NAME, "studio": studio, "workflow": studio.get("workflow", {}), "instruction": "Gunakan pilihan yang tersedia. Studio berstatus scaffold belum selesai diimplementasikan."}
+
+@mcp.tool()
 def start_project(studio_id: str, idea: str, duration: str = "30 detik",
                   visual_style: str = "Sinematik profesional",
                   target_generator: str = "Belum ditentukan",
@@ -233,7 +239,7 @@ def make_studio_tool(studio_id, studio_name, purpose):
     studio_tool.__doc__ = f"Memulai workflow {studio_name}. {purpose} Berikan ide, durasi, gaya visual, generator target, dan catatan referensi."
     return studio_tool
 
-# Daftarkan 12 tool khusus agar studio dapat dipilih langsung dari daftar tools.
+# Daftarkan 30 tool khusus agar studio dapat dipilih langsung dari daftar tools.
 for sid, name, purpose in STUDIOS:
     mcp.tool()(make_studio_tool(sid, name, purpose))
 
@@ -287,7 +293,7 @@ from starlette.requests import Request
 WEB_DIR = Path(__file__).parent / "web"
 
 async def home_page(request):
-    return FileResponse(WEB_DIR / "index.html")
+    return FileResponse(WEB_DIR / "catalog.html")
 
 async def studio_page(request):
     sid = request.path_params["studio_id"]

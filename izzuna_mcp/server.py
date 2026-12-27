@@ -112,7 +112,7 @@ def find_studio(studio_id: str):
     for item in STUDIOS:
         if item[0] == sid:
             return {"id": item[0], "name": item[1], "purpose": item[2], **{k: v for k, v in STUDIO_BY_ID[item[0]].items() if k not in ("id", "name", "description")}}
-    raise ValueError("Studio tidak ditemukan. Gunakan ID 01 sampai 30.")
+    raise ValueError("Studio tidak ditemukan. Gunakan ID 01 sampai 12.")
 
 def start(studio_id: str, idea: str, duration: str = "30 detik",
           style: str = "Sinematik profesional", target_generator: str = "Belum ditentukan",
@@ -141,13 +141,13 @@ def start(studio_id: str, idea: str, duration: str = "30 detik",
 
 @mcp.tool()
 def list_studios() -> dict:
-    """Menampilkan katalog lengkap 30 studio Izzuna AI Labs."""
+    """Menampilkan 12 katalog utama resmi IZZUNA LABS ID sesuai urutan konfigurasi permanen."""
     return {"brand": APP_NAME, "count": len(STUDIOS),
             "studios": [find_studio(a) for a, _, _ in STUDIOS]}
 
 @mcp.tool()
 def get_studio_details(studio_id: str) -> dict:
-    """Melihat detail studio. studio_id harus 01 sampai 30."""
+    """Melihat detail studio. studio_id harus 01 sampai 12."""
     return find_studio(studio_id)
 
 @mcp.tool()
@@ -266,10 +266,10 @@ apps.add_html_resource(
     description="Tampilkan katalog visual 30 studio Izzuna Labs dengan gambar dan pilihan studio.",
 )
 def show_studio_catalog() -> dict:
-    """Tampilkan katalog 30 studio kreatif dalam bentuk kartu visual."""
+    """Tampilkan 12 katalog utama resmi dalam bentuk kartu visual."""
     return {
         "brand": APP_NAME,
-        "title": "30 Studio Kreatif IZZUNA LABS ID",
+        "title": "12 Katalog Utama IZZUNA LABS ID",
         "studios": [find_studio(sid) for sid, _, _ in STUDIOS],
         "instruction": "Pilih salah satu studio untuk memulai proyek kreatif."
     }

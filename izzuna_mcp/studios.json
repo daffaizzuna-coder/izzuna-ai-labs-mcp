@@ -1,0 +1,874 @@
+[
+  {
+    "id": "01",
+    "name": "AI Animasi Cerita Kita",
+    "category": "Animasi",
+    "description": "Membangun cerita animasi dari ide hingga storyboard, character bible, dan prompt per adegan.",
+    "thumbnail": "photo-1485846234645-a62644f84728",
+    "inputs": [
+      "Cerita",
+      "karakter",
+      "target penonton",
+      "durasi",
+      "gaya",
+      "format"
+    ],
+    "outputs": [
+      "Konsep",
+      "character sheet tekstual",
+      "storyboard",
+      "prompt gambar/video"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "02",
+    "name": "AI Realistic Cinematic Generator",
+    "category": "Video & Film",
+    "description": "Merancang video realistis dengan arahan kamera, pencahayaan, lokasi, dan kontinuitas visual.",
+    "thumbnail": "photo-1478720568477-152d9b164e26",
+    "inputs": [
+      "Subjek",
+      "lokasi",
+      "aksi",
+      "suasana",
+      "durasi",
+      "rasio"
+    ],
+    "outputs": [
+      "Creative brief",
+      "shot list",
+      "prompt sinematik"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "03",
+    "name": "AI Iklan Storyboard Generator",
+    "category": "Marketing",
+    "description": "Menyusun iklan produk dengan hook, manfaat, demonstrasi, CTA, dan storyboard.",
+    "thumbnail": "photo-1558655146-9f40138edfeb",
+    "inputs": [
+      "Produk",
+      "audiens",
+      "manfaat",
+      "platform",
+      "CTA"
+    ],
+    "outputs": [
+      "Konsep iklan",
+      "storyboard",
+      "copy",
+      "prompt visual"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "04",
+    "name": "Video PPDB & Edukasi",
+    "category": "Edukasi",
+    "description": "Membuat video sekolah, PPDB, materi belajar, dan komunikasi pendidikan.",
+    "thumbnail": "photo-1509062522246-3755977927d7",
+    "inputs": [
+      "Institusi",
+      "program",
+      "audiens",
+      "pesan",
+      "durasi"
+    ],
+    "outputs": [
+      "Naskah edukasi",
+      "urutan scene",
+      "CTA"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "05",
+    "name": "C-Drama Creator Elite",
+    "category": "Storytelling",
+    "description": "Mengembangkan drama episodik dengan relasi tokoh, konflik, dan kesinambungan episode.",
+    "thumbnail": "photo-1518837695005-2083093ee35b",
+    "inputs": [
+      "Premis",
+      "tokoh",
+      "relasi",
+      "konflik",
+      "latar"
+    ],
+    "outputs": [
+      "Series bible",
+      "sinopsis episode",
+      "scene outline"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "06",
+    "name": "AI Film Blockbuster Studio Pro",
+    "category": "Video & Film",
+    "description": "Merancang film aksi, fantasi, dan sci-fi dengan worldbuilding serta adegan skala besar.",
+    "thumbnail": "photo-1517604931442-7e0c8ed2963c",
+    "inputs": [
+      "Genre",
+      "dunia",
+      "tokoh",
+      "ancaman",
+      "skala produksi"
+    ],
+    "outputs": [
+      "World bible",
+      "sequence",
+      "shot list",
+      "prompt VFX"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "07",
+    "name": "AI Podcast Studio",
+    "category": "Audio",
+    "description": "Menyusun format podcast, host, rundown, pertanyaan, dan klip turunan.",
+    "thumbnail": "photo-1478737270239-2f02b77fc618",
+    "inputs": [
+      "Topik",
+      "host",
+      "audiens",
+      "durasi",
+      "format"
+    ],
+    "outputs": [
+      "Rundown",
+      "naskah host",
+      "pertanyaan",
+      "clip plan"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "08",
+    "name": "Cerita Rakyat Indonesia",
+    "category": "Budaya",
+    "description": "Mengadaptasi legenda dan cerita Nusantara dengan konteks budaya yang dihormati.",
+    "thumbnail": "photo-1518709268805-4e9042af9f23",
+    "inputs": [
+      "Daerah",
+      "legenda",
+      "periode",
+      "audiens",
+      "gaya"
+    ],
+    "outputs": [
+      "Adaptasi cerita",
+      "catatan budaya",
+      "storyboard"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "09",
+    "name": "AI Objek Berbicara Studio",
+    "category": "Animasi",
+    "description": "Membuat konsep karakter objek berbicara dengan kepribadian dan dialog.",
+    "thumbnail": "photo-1556911220-bff31c812dba",
+    "inputs": [
+      "Objek",
+      "pesan",
+      "kepribadian",
+      "audiens"
+    ],
+    "outputs": [
+      "Profil karakter objek",
+      "dialog",
+      "prompt adegan"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "10",
+    "name": "AI Konten Satisfying Studio",
+    "category": "Short-form",
+    "description": "Merancang video satisfying, macro, restorasi, dan proses bertahap.",
+    "thumbnail": "photo-1581578731548-c64695cc6952",
+    "inputs": [
+      "Objek",
+      "proses",
+      "tahapan",
+      "gaya kamera",
+      "durasi"
+    ],
+    "outputs": [
+      "Process beat sheet",
+      "shot list",
+      "prompt macro"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "11",
+    "name": "Cerita Horor Viral",
+    "category": "Storytelling",
+    "description": "Membangun horor atmosferik dengan misteri, eskalasi, dan plot twist.",
+    "thumbnail": "photo-1518709268805-4e9042af9f23",
+    "inputs": [
+      "Lokasi",
+      "misteri",
+      "tokoh",
+      "intensitas",
+      "akhir"
+    ],
+    "outputs": [
+      "Premis",
+      "tension map",
+      "naskah",
+      "storyboard"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "12",
+    "name": "Affiliate Studio",
+    "category": "Marketing",
+    "description": "Membuat konsep review, demo manfaat, unboxing, dan konten affiliate transparan.",
+    "thumbnail": "photo-1523275335684-37898b6baf30",
+    "inputs": [
+      "Produk",
+      "audiens",
+      "fitur terverifikasi",
+      "platform"
+    ],
+    "outputs": [
+      "UGC script",
+      "shot list",
+      "CTA dan disclosure"
+    ],
+    "status": "implemented",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "13",
+    "name": "AI Music Video Director",
+    "category": "Audio & Musik",
+    "description": "Merancang treatment video musik, visual motif, dan sinkronisasi beat.",
+    "thumbnail": "photo-1516280440614-37939bbacd81",
+    "inputs": [
+      "Genre musik",
+      "mood",
+      "tema",
+      "durasi",
+      "lirik opsional"
+    ],
+    "outputs": [
+      "Treatment",
+      "beat map",
+      "storyboard"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "14",
+    "name": "AI Logo & Brand Identity",
+    "category": "Desain",
+    "description": "Menyusun arah identitas merek, logo brief, palet, tipografi, dan aplikasi visual.",
+    "thumbnail": "photo-1634942536790-2534db5a4b71",
+    "inputs": [
+      "Nama brand",
+      "nilai",
+      "audiens",
+      "karakter",
+      "kompetitor"
+    ],
+    "outputs": [
+      "Brand brief",
+      "moodboard tekstual",
+      "design prompts"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "15",
+    "name": "AI Product Photography",
+    "category": "Marketing",
+    "description": "Membuat konsep foto produk, set, komposisi, pencahayaan, dan variasi shot.",
+    "thumbnail": "photo-1490312278390-ab64016e0aa9",
+    "inputs": [
+      "Produk",
+      "latar",
+      "material",
+      "angle",
+      "tujuan"
+    ],
+    "outputs": [
+      "Shot plan",
+      "lighting plan",
+      "image prompts"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "16",
+    "name": "AI Interior & Architecture Visualizer",
+    "category": "Desain",
+    "description": "Mengembangkan konsep ruang dan presentasi visual arsitektur/interior.",
+    "thumbnail": "photo-1600210492486-724fe5c67fb0",
+    "inputs": [
+      "Jenis ruang",
+      "ukuran",
+      "gaya",
+      "fungsi",
+      "material"
+    ],
+    "outputs": [
+      "Design brief",
+      "zoning",
+      "visual prompts"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "17",
+    "name": "AI Fashion Campaign Studio",
+    "category": "Marketing",
+    "description": "Merancang kampanye fashion, editorial, styling, dan lookbook.",
+    "thumbnail": "photo-1483985988355-763728e1935b",
+    "inputs": [
+      "Produk fashion",
+      "target",
+      "tema",
+      "model",
+      "musim"
+    ],
+    "outputs": [
+      "Campaign concept",
+      "styling plan",
+      "shot list"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "18",
+    "name": "AI Travel Film Studio",
+    "category": "Video & Film",
+    "description": "Menyusun film destinasi, itinerary visual, dan narasi perjalanan.",
+    "thumbnail": "photo-1464822759023-fed622ff2c3b",
+    "inputs": [
+      "Destinasi",
+      "musim",
+      "audiens",
+      "durasi",
+      "pesan"
+    ],
+    "outputs": [
+      "Travel treatment",
+      "sequence",
+      "narration"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "19",
+    "name": "AI Documentary Studio",
+    "category": "Edukasi",
+    "description": "Membentuk kerangka dokumenter berbasis riset, narasumber, dan struktur fakta.",
+    "thumbnail": "photo-1492619375914-88005aa9e8fb",
+    "inputs": [
+      "Topik",
+      "pertanyaan riset",
+      "sumber",
+      "narasumber"
+    ],
+    "outputs": [
+      "Research outline",
+      "interview guide",
+      "scene plan"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "20",
+    "name": "AI News Explainer Studio",
+    "category": "Edukasi",
+    "description": "Mengubah topik berita menjadi explainer yang jelas dengan pemisahan fakta dan opini.",
+    "thumbnail": "photo-1504711434969-e33886168f5c",
+    "inputs": [
+      "Topik",
+      "audiens",
+      "sumber",
+      "sudut bahasan"
+    ],
+    "outputs": [
+      "Outline",
+      "fact-check checklist",
+      "script"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "21",
+    "name": "AI Comic & Manga Studio",
+    "category": "Animasi",
+    "description": "Merancang komik/manga melalui premis, karakter, panel, dan dialog.",
+    "thumbnail": "photo-1612036782180-6f0b6cd846fe",
+    "inputs": [
+      "Genre",
+      "tokoh",
+      "konflik",
+      "format halaman"
+    ],
+    "outputs": [
+      "Comic bible",
+      "panel breakdown",
+      "dialogue"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "22",
+    "name": "AI Children's Storybook Studio",
+    "category": "Storytelling",
+    "description": "Membuat buku cerita anak dengan pesan, halaman, dan arahan ilustrasi.",
+    "thumbnail": "photo-1512820790803-83ca734da794",
+    "inputs": [
+      "Usia",
+      "tema",
+      "pesan",
+      "tokoh",
+      "jumlah halaman"
+    ],
+    "outputs": [
+      "Naskah halaman",
+      "ilustration prompts"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "23",
+    "name": "AI Game Worldbuilder",
+    "category": "Desain",
+    "description": "Menyusun dunia game, lore, faksi, lokasi, dan quest dasar.",
+    "thumbnail": "photo-1542751371-adc38448a05e",
+    "inputs": [
+      "Genre game",
+      "dunia",
+      "pemain",
+      "konflik",
+      "mekanik"
+    ],
+    "outputs": [
+      "World bible",
+      "faction cards",
+      "quest outline"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "24",
+    "name": "AI Character Design Lab",
+    "category": "Desain",
+    "description": "Membuat profil karakter dan panduan konsistensi visual untuk produksi.",
+    "thumbnail": "photo-1534528741775-53994a69daeb",
+    "inputs": [
+      "Peran",
+      "usia",
+      "sifat",
+      "siluet",
+      "pakaian",
+      "referensi"
+    ],
+    "outputs": [
+      "Character bible",
+      "turnaround brief",
+      "prompts"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "25",
+    "name": "AI Social Media Content Studio",
+    "category": "Marketing",
+    "description": "Menyusun kalender konten, ide posting, caption, dan format lintas platform.",
+    "thumbnail": "photo-1611162617474-5b21e879e113",
+    "inputs": [
+      "Brand",
+      "platform",
+      "tujuan",
+      "audiens",
+      "frekuensi"
+    ],
+    "outputs": [
+      "Content pillars",
+      "calendar",
+      "caption drafts"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "26",
+    "name": "AI Presentation & Pitch Deck Studio",
+    "category": "Bisnis",
+    "description": "Menyusun alur presentasi, pesan utama, dan arahan visual per slide.",
+    "thumbnail": "photo-1497366754035-f200968a6e72",
+    "inputs": [
+      "Topik",
+      "audiens",
+      "tujuan",
+      "durasi",
+      "data"
+    ],
+    "outputs": [
+      "Deck outline",
+      "slide copy",
+      "visual direction"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "27",
+    "name": "AI Event & Wedding Film Studio",
+    "category": "Video & Film",
+    "description": "Merancang rundown visual dan film dokumentasi acara atau pernikahan.",
+    "thumbnail": "photo-1519741497674-611481863552",
+    "inputs": [
+      "Jenis acara",
+      "momen",
+      "gaya",
+      "durasi",
+      "musik"
+    ],
+    "outputs": [
+      "Event beat sheet",
+      "shot checklist",
+      "edit plan"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "28",
+    "name": "AI Voice & Narration Studio",
+    "category": "Audio",
+    "description": "Menyiapkan naskah voice-over, karakter penyampaian, dan cue audio.",
+    "thumbnail": "photo-1590602847861-f357a9332bbc",
+    "inputs": [
+      "Naskah/topik",
+      "bahasa",
+      "tone",
+      "durasi",
+      "audiens"
+    ],
+    "outputs": [
+      "VO script",
+      "pronunciation notes",
+      "audio cues"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "29",
+    "name": "AI Motion Graphics Studio",
+    "category": "Desain",
+    "description": "Merancang explainer grafis bergerak, transisi, dan visualisasi informasi.",
+    "thumbnail": "photo-1558655146-d09347e92766",
+    "inputs": [
+      "Pesan",
+      "data",
+      "gaya grafis",
+      "durasi",
+      "platform"
+    ],
+    "outputs": [
+      "Motion storyboard",
+      "scene specs",
+      "prompts"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  },
+  {
+    "id": "30",
+    "name": "AI Real Estate Showcase Studio",
+    "category": "Marketing",
+    "description": "Menyusun presentasi properti, tur ruang, fitur, dan materi pemasaran.",
+    "thumbnail": "photo-1600607687939-ce8a6c25118c",
+    "inputs": [
+      "Properti",
+      "fitur terverifikasi",
+      "target",
+      "lokasi",
+      "CTA"
+    ],
+    "outputs": [
+      "Property script",
+      "room sequence",
+      "shot plan"
+    ],
+    "status": "scaffold",
+    "workflow": {
+      "stages": [
+        "Brief & tujuan",
+        "Pilihan kreatif",
+        "Rencana produksi",
+        "Paket output"
+      ],
+      "resume_supported": true
+    }
+  }
+]

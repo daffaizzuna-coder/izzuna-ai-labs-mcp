@@ -1,7 +1,7 @@
 # Izzuna AI Labs — Custom MCP Server (Public)
 **Version 1.0.1 | Imagine. Create. Produce.**
 
-MCP server Python yang mengekspos 12 studio kreatif sebagai tools melalui MCP Streamable HTTP pada endpoint `/mcp`.
+MCP server Python yang mengekspos 30 studio kreatif sebagai tools melalui MCP Streamable HTTP pada endpoint `/mcp`.
 
 > ZIP ini berisi source code. Server belum online sampai dijalankan di komputer atau di-deploy ke hosting HTTPS. Akses publik tanpa login berarti siapa pun yang mengetahui URL dapat memanggil tools.
 
@@ -9,6 +9,8 @@ MCP server Python yang mengekspos 12 studio kreatif sebagai tools melalui MCP St
 ```text
 izzuna_ai_labs_mcp/
 ├── izzuna_mcp/server.py
+├── izzuna_mcp/studios.json
+├── izzuna_mcp/web/catalog.html
 ├── prompts/MASTER_INSTRUCTIONS.md
 ├── deploy/CHATGPT_SETUP.md
 ├── Dockerfile
@@ -59,12 +61,16 @@ Blueprint `render.yaml` memakai paket **Starter** dengan persistent disk 1 GB pa
 ## C. Hubungkan ke ChatGPT
 Jika akun/workspace Anda menyediakan custom MCP connector, tambahkan sebagai **Streamable HTTP** dengan URL HTTPS berakhiran `/mcp`. Ketersediaan fitur bergantung pada paket, wilayah, kebijakan produk, dan izin administrator workspace. Server publik tidak otomatis membuat fitur ini tersedia di semua akun.
 
+## Katalog 30 studio
+Data studio terpusat di `izzuna_mcp/studios.json` dan dipakai oleh katalog web serta tool MCP. Katalog web menyediakan pencarian, filter kategori, pagination 9 kartu per halaman, thumbnail dengan fallback, serta detail input/output dan status workflow.
+
 ## Tools
-`list_studios`, `get_studio_details`, `start_project`, `continue_project`, `build_production_package`, dan 12 tools khusus studio.
+`show_studio_catalog`, `list_studios`, `get_studio_details`, `open_studio`, `start_project`, `continue_project`, `get_project_dna`, `list_saved_projects`, `delete_saved_project`, `build_production_package`, dan 30 tools khusus studio.
 
 ## Batasan dan keamanan
 - Ini workflow/prompt server; belum menghasilkan gambar, video, atau audio secara langsung.
-- Sesi disimpan di memori dan dapat hilang saat server restart.
+- Proyek disimpan di SQLite. Agar bertahan saat restart/redeploy, arahkan `IZZUNA_DB_PATH` ke persistent disk; fallback `/tmp` bersifat sementara.
+- Studio 01–12 memiliki workflow awal. Studio 13–30 masih berupa kerangka `scaffold` dan belum boleh dianggap selesai.
 - Tidak ada autentikasi sesuai pilihan publik. Tambahkan rate limit, monitoring, dan proteksi penyalahgunaan sebelum dibuka luas.
 - Jangan menyimpan API key, password, atau data pribadi di repository publik.
 - Periksa lisensi/kebijakan layanan generator eksternal sebelum integrasi.

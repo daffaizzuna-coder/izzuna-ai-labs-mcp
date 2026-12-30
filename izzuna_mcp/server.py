@@ -16,7 +16,7 @@ apps = Apps()
 mcp = MCPServer(
     APP_NAME,
     instructions=(
-        "Izzuna AI Labs adalah AI Creative Production Studio dengan 30 studio. "
+        "Izzuna AI Labs adalah AI Creative Production Studio dengan tepat 12 studio katalog resmi. Saat pengguna membuka plugin, meminta katalog, atau meminta pilihan studio, SELALU panggil show_studio_catalog agar kartu visual interaktif tampil. Jangan mengganti katalog dengan daftar teks, jangan memakai daftar studio lama, dan jangan menampilkan jumlah selain 12. "
         "Gunakan tools studio untuk membantu pengguna mengembangkan ide menjadi brief, "
         "storyboard, prompt gambar/video, arahan audio, dan quality control. "
         "Tools menghasilkan materi teks dan kerangka produksi; jangan mengklaim telah "
@@ -304,9 +304,11 @@ for sid, name, purpose in STUDIOS:
 CATALOG_URI = "ui://izzuna/catalog-v1.html"
 WEB_DIR = Path(__file__).parent / "web"
 
+CATALOG_HTML = (WEB_DIR / "catalog.html").read_text(encoding="utf-8").replace("__IZZUNA_STUDIOS_JSON__", json.dumps(STUDIO_CATALOG, ensure_ascii=False))
+
 apps.add_html_resource(
     CATALOG_URI,
-    (WEB_DIR / "catalog.html").read_text(encoding="utf-8"),
+    CATALOG_HTML,
     name="Katalog Visual Izzuna Labs",
     title="12 Katalog Utama IZZUNA LABS ID",
     description="Katalog visual 12 katalog utama resmi dengan gambar, subkategori, dan workflow.",
@@ -319,7 +321,7 @@ apps.add_html_resource(
     visibility=["model", "app"],
     name="show_studio_catalog",
     title="Tampilkan Katalog Studio Izzuna",
-    description="Tampilkan 12 katalog utama resmi IZZUNA LABS ID dengan gambar dan pilihan studio.",
+    description="WAJIB dipanggil setiap kali pengguna membuka IZZUNA LABS, meminta katalog, atau ingin memilih studio. Tampilkan kartu visual interaktif ber-thumbnail untuk tepat 12 studio resmi. Jangan mengganti komponen ini dengan daftar teks atau katalog lain.",
 )
 def show_studio_catalog() -> dict:
     """Tampilkan 12 katalog utama resmi dalam bentuk kartu visual."""
@@ -327,7 +329,7 @@ def show_studio_catalog() -> dict:
         "brand": APP_NAME,
         "title": "12 Katalog Utama IZZUNA LABS ID",
         "studios": [find_studio(sid) for sid, _, _ in STUDIOS],
-        "instruction": "Pilih salah satu studio untuk memulai proyek kreatif."
+        "instruction": "Katalog resmi selalu tepat 12 kartu bergambar. Pengguna menekan kartu studio untuk membuka detail dan workflow. Jangan membuat atau menampilkan katalog alternatif."
     }
 
 # Health endpoint untuk hosting checks; MCP endpoint otomatis berada di /mcp.

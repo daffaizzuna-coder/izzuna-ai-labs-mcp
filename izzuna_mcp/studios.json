@@ -24,11 +24,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -289,7 +295,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "story_development",
+        "label": "Pengembangan cerita dan struktur naratif",
+        "required": true
+      },
+      {
+        "id": "character_bible",
+        "label": "Character Bible / Product DNA",
+        "required": true
+      },
+      {
+        "id": "world_and_location_bible",
+        "label": "World & Location Bible",
+        "required": true
+      },
+      {
+        "id": "scene_breakdown",
+        "label": "Rincian scene dan durasi",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "dialogue_and_voiceover",
+        "label": "Dialog dan voice-over",
+        "required": true
+      },
+      {
+        "id": "sound_design",
+        "label": "Musik, ambience, dan SFX",
+        "required": true
+      },
+      {
+        "id": "editing_direction",
+        "label": "Arahan editing dan transisi",
+        "required": true
+      },
+      {
+        "id": "continuity_check",
+        "label": "Pemeriksaan kontinuitas",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "02",
@@ -315,11 +389,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -580,7 +660,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "visual_research",
+        "label": "Riset visual dan referensi",
+        "required": true
+      },
+      {
+        "id": "cinematic_direction",
+        "label": "Arahan sinematik",
+        "required": true
+      },
+      {
+        "id": "environment_bible",
+        "label": "Environment Bible",
+        "required": true
+      },
+      {
+        "id": "shot_list",
+        "label": "Shot list kamera",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "camera_and_lighting",
+        "label": "Kamera dan pencahayaan",
+        "required": true
+      },
+      {
+        "id": "sound_design",
+        "label": "Musik, ambience, dan SFX",
+        "required": true
+      },
+      {
+        "id": "editing_direction",
+        "label": "Arahan editing dan transisi",
+        "required": true
+      },
+      {
+        "id": "continuity_check",
+        "label": "Pemeriksaan kontinuitas",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "03",
@@ -606,11 +754,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -871,7 +1025,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "campaign_strategy",
+        "label": "Strategi kampanye",
+        "required": true
+      },
+      {
+        "id": "audience_and_message",
+        "label": "Audiens dan pesan utama",
+        "required": true
+      },
+      {
+        "id": "hook_and_cta",
+        "label": "Hook dan CTA",
+        "required": true
+      },
+      {
+        "id": "product_story",
+        "label": "Narasi produk",
+        "required": true
+      },
+      {
+        "id": "storyboard",
+        "label": "storyboard",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "voiceover_and_copy",
+        "label": "voiceover and copy",
+        "required": true
+      },
+      {
+        "id": "sound_design",
+        "label": "Musik, ambience, dan SFX",
+        "required": true
+      },
+      {
+        "id": "editing_direction",
+        "label": "Arahan editing dan transisi",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "04",
@@ -896,11 +1118,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -1161,7 +1389,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "school_profile",
+        "label": "Profil sekolah/lembaga",
+        "required": true
+      },
+      {
+        "id": "admission_message",
+        "label": "Pesan PPDB dan edukasi",
+        "required": true
+      },
+      {
+        "id": "audience_parent_student",
+        "label": "Audiens orang tua dan siswa",
+        "required": true
+      },
+      {
+        "id": "facility_and_activity_scenes",
+        "label": "Fasilitas dan aktivitas sekolah",
+        "required": true
+      },
+      {
+        "id": "storyboard",
+        "label": "storyboard",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "narration_and_dialogue",
+        "label": "narration and dialogue",
+        "required": true
+      },
+      {
+        "id": "music_and_sound",
+        "label": "music and sound",
+        "required": true
+      },
+      {
+        "id": "editing_direction",
+        "label": "Arahan editing dan transisi",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "05",
@@ -1186,11 +1482,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -1451,7 +1753,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "series_bible",
+        "label": "Series Bible",
+        "required": true
+      },
+      {
+        "id": "character_relationships",
+        "label": "Relasi karakter",
+        "required": true
+      },
+      {
+        "id": "episode_arc",
+        "label": "Alur episode",
+        "required": true
+      },
+      {
+        "id": "conflict_and_cliffhanger",
+        "label": "Konflik dan cliffhanger",
+        "required": true
+      },
+      {
+        "id": "dialogue_script",
+        "label": "Naskah dialog",
+        "required": true
+      },
+      {
+        "id": "scene_breakdown",
+        "label": "Rincian scene dan durasi",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "voice_direction",
+        "label": "voice direction",
+        "required": true
+      },
+      {
+        "id": "continuity_check",
+        "label": "Pemeriksaan kontinuitas",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "06",
@@ -1477,11 +1847,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -1742,7 +2118,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "worldbuilding",
+        "label": "Worldbuilding",
+        "required": true
+      },
+      {
+        "id": "franchise_bible",
+        "label": "Franchise Bible",
+        "required": true
+      },
+      {
+        "id": "hero_and_antagonist_dna",
+        "label": "Hero dan antagonis DNA",
+        "required": true
+      },
+      {
+        "id": "plot_and_conflict",
+        "label": "Plot dan konflik",
+        "required": true
+      },
+      {
+        "id": "action_choreography",
+        "label": "Koreografi aksi",
+        "required": true
+      },
+      {
+        "id": "cinematography",
+        "label": "cinematography",
+        "required": true
+      },
+      {
+        "id": "storyboard",
+        "label": "storyboard",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "sound_and_score",
+        "label": "sound and score",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "07",
@@ -1768,11 +2212,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -2033,7 +2483,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "show_format",
+        "label": "Format acara podcast",
+        "required": true
+      },
+      {
+        "id": "host_and_guest_bible",
+        "label": "Host dan guest profile",
+        "required": true
+      },
+      {
+        "id": "episode_outline",
+        "label": "Outline episode",
+        "required": true
+      },
+      {
+        "id": "question_and_dialogue",
+        "label": "Pertanyaan dan dialog",
+        "required": true
+      },
+      {
+        "id": "studio_visual_design",
+        "label": "Desain visual studio",
+        "required": true
+      },
+      {
+        "id": "camera_multicam_plan",
+        "label": "Rencana kamera multi-angle",
+        "required": true
+      },
+      {
+        "id": "clip_breakdown",
+        "label": "Potongan klip pendek",
+        "required": true
+      },
+      {
+        "id": "voice_direction",
+        "label": "voice direction",
+        "required": true
+      },
+      {
+        "id": "sound_design",
+        "label": "Musik, ambience, dan SFX",
+        "required": true
+      },
+      {
+        "id": "editing_direction",
+        "label": "Arahan editing dan transisi",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "08",
@@ -2058,11 +2576,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -2323,7 +2847,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "source_and_culture_notes",
+        "label": "Catatan sumber dan budaya",
+        "required": true
+      },
+      {
+        "id": "folklore_fact_fiction_label",
+        "label": "Label fakta, legenda, dan adaptasi",
+        "required": true
+      },
+      {
+        "id": "character_bible",
+        "label": "Character Bible / Product DNA",
+        "required": true
+      },
+      {
+        "id": "regional_worldbuilding",
+        "label": "Worldbuilding daerah",
+        "required": true
+      },
+      {
+        "id": "story_adaptation",
+        "label": "Adaptasi cerita rakyat",
+        "required": true
+      },
+      {
+        "id": "scene_breakdown",
+        "label": "Rincian scene dan durasi",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "narration_and_dialogue",
+        "label": "narration and dialogue",
+        "required": true
+      },
+      {
+        "id": "cultural_continuity",
+        "label": "Kontinuitas budaya",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": true
+    }
   },
   {
     "id": "09",
@@ -2347,11 +2939,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -2612,7 +3210,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "object_persona",
+        "label": "Persona objek",
+        "required": true
+      },
+      {
+        "id": "object_visual_dna",
+        "label": "Object DNA",
+        "required": true
+      },
+      {
+        "id": "expression_and_motion",
+        "label": "Ekspresi dan gerak",
+        "required": true
+      },
+      {
+        "id": "character_voice",
+        "label": "Karakter suara",
+        "required": true
+      },
+      {
+        "id": "micro_story_and_hook",
+        "label": "Cerita singkat dan hook",
+        "required": true
+      },
+      {
+        "id": "scene_breakdown",
+        "label": "Rincian scene dan durasi",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "dialogue_and_lip_sync_notes",
+        "label": "dialogue and lip sync notes",
+        "required": true
+      },
+      {
+        "id": "sound_design",
+        "label": "Musik, ambience, dan SFX",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "10",
@@ -2637,11 +3303,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -2902,7 +3574,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "satisfying_concept",
+        "label": "Konsep satisfying",
+        "required": true
+      },
+      {
+        "id": "process_sequence",
+        "label": "Urutan proses",
+        "required": true
+      },
+      {
+        "id": "material_and_texture_bible",
+        "label": "Material dan tekstur",
+        "required": true
+      },
+      {
+        "id": "macro_shot_plan",
+        "label": "Rencana macro shot",
+        "required": true
+      },
+      {
+        "id": "motion_and_timing",
+        "label": "Gerak dan timing",
+        "required": true
+      },
+      {
+        "id": "scene_breakdown",
+        "label": "Rincian scene dan durasi",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "foley_and_ambience",
+        "label": "Foley dan ambience",
+        "required": true
+      },
+      {
+        "id": "editing_rhythm",
+        "label": "Ritme editing",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "11",
@@ -2928,11 +3668,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -3193,7 +3939,75 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "horror_premise",
+        "label": "Premis horor",
+        "required": true
+      },
+      {
+        "id": "suspense_hook",
+        "label": "Hook suspense",
+        "required": true
+      },
+      {
+        "id": "mystery_and_reveal",
+        "label": "Misteri dan reveal",
+        "required": true
+      },
+      {
+        "id": "character_and_location_bible",
+        "label": "character and location bible",
+        "required": true
+      },
+      {
+        "id": "tension_curve",
+        "label": "Kurva ketegangan",
+        "required": true
+      },
+      {
+        "id": "scene_breakdown",
+        "label": "Rincian scene dan durasi",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "dialogue_and_voiceover",
+        "label": "Dialog dan voice-over",
+        "required": true
+      },
+      {
+        "id": "soundscape",
+        "label": "Soundscape horor",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   },
   {
     "id": "12",
@@ -3217,11 +4031,17 @@
       "stages": [
         "Pilih subkategori",
         "Pilih gaya produksi",
-        "Susun brief",
-        "Rencana produksi",
-        "Paket output"
+        "Creative brief",
+        "DNA & perencanaan",
+        "Script & storyboard",
+        "Prompt & audio",
+        "Quality control",
+        "Paket produksi"
       ],
-      "resume_supported": true
+      "resume_supported": true,
+      "one_question_at_a_time": true,
+      "allow_back": true,
+      "save_every_step": true
     },
     "subcategories": [
       {
@@ -3482,6 +4302,74 @@
           "Sinematik realistis · High contrast · Square 1:1"
         ]
       }
-    ]
+    ],
+    "production_modules": [
+      {
+        "id": "product_reference",
+        "label": "Referensi produk",
+        "required": true
+      },
+      {
+        "id": "ugc_creator_brief",
+        "label": "Brief kreator UGC",
+        "required": true
+      },
+      {
+        "id": "audience_pain_point",
+        "label": "Masalah audiens",
+        "required": true
+      },
+      {
+        "id": "benefit_and_proof",
+        "label": "Manfaat dan bukti",
+        "required": true
+      },
+      {
+        "id": "hook_variants",
+        "label": "Variasi hook",
+        "required": true
+      },
+      {
+        "id": "affiliate_script",
+        "label": "Naskah affiliate",
+        "required": true
+      },
+      {
+        "id": "storyboard",
+        "label": "storyboard",
+        "required": true
+      },
+      {
+        "id": "image_prompts",
+        "label": "Prompt gambar mandiri per scene",
+        "required": true
+      },
+      {
+        "id": "video_prompts",
+        "label": "Prompt video dengan gerak dan kamera",
+        "required": true
+      },
+      {
+        "id": "dialogue_and_cta",
+        "label": "Dialog dan CTA",
+        "required": true
+      },
+      {
+        "id": "publication_package",
+        "label": "Caption, thumbnail, dan paket publikasi",
+        "required": true
+      }
+    ],
+    "feature_profile": {
+      "preserve_identity": true,
+      "standalone_scene_prompts": true,
+      "continuity_dna": true,
+      "scene_timing": true,
+      "voice_and_sound": true,
+      "editing_plan": true,
+      "quality_control": true,
+      "publication_assets": true,
+      "source_check": false
+    }
   }
 ]

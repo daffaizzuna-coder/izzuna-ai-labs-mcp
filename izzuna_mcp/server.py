@@ -184,52 +184,54 @@ def continue_project(session_id: str, answer: str) -> dict:
 
 @mcp.tool()
 def get_workflow_step(session_id: str) -> dict:
-    """Mengambil tahap workflow berikutnya dari sesi proyek tersimpan."""
+    """Mengambil tahap workflow dan status penyelesaian proyek."""
     state = SESSIONS.get(session_id)
-    if not state:
-        return {"error": "Sesi tidak ditemukan."}
+    if not state: return {"error": "Sesi tidak ditemukan."}
     studio = state["studio"]
     steps = studio.get("workflow", {}).get("stages", [])
-    progress = state.setdefault("workflow_progress", {"index": 0, "choices": {}})
+    progress = state.setdefault("workflow_progress", {"index": 0, "choices": {}, "completed": False})
     index = min(progress.get("index", 0), max(0, len(steps)-1))
     return {"session_id": session_id, "studio": studio["name"], "step_index": index,
-            "step": steps[index] if steps else "Paket output",
-            "steps": steps, "saved_choices": progress.get("choices", {}),
+            "step": steps[index] if steps else "Paket output", "steps": steps,
+            "saved_choices": progress.get("choices", {}),
             "production_modules": studio.get("production_modules", []),
-            "can_go_back": index > 0, "can_build_package": index >= len(steps)-1}
+            "can_go_back": index > 0, "can_build_package": bool(progress.get("completed")),
+            "completed": bool(progress.get("completed"))}
 
 @mcp.tool()
 def save_workflow_choice(session_id: str, step_name: str, choice: str) -> dict:
-    """Menyimpan satu pilihan workflow, lalu memajukan tahap tanpa menghapus jawaban sebelumnya."""
+    """Menyimpan pilihan tahap aktif dan menandai workflow selesai pada tahap terakhir."""
     state = SESSIONS.get(session_id)
-    if not state:
-        return {"error": "Sesi tidak ditemukan."}
-    studio = state["studio"]
-    steps = studio.get("workflow", {}).get("stages", [])
-    progress = state.setdefault("workflow_progress", {"index": 0, "choices": {}})
-    index = progress.get("index", 0)
-    if not steps or step_name not in steps:
-        return {"error": "Tahap tidak valid.", "available_steps": steps}
+    if not state: return {"error": "Sesi tidak ditemukan."}
+    steps = state["studio"].get("workflow", {}).get("stages", [])
+    progress = state.setdefault("workflow_progress", {"index": 0, "choices": {}, "completed": False})
+    if not steps or step_name not in steps: return {"error": "Tahap tidak valid.", "available_steps": steps}
+    index = min(progress.get("index", 0), len(steps)-1)
+    if step_name != steps[index]: return {"error": "Pilihan harus disimpan pada tahap aktif.", "current_step": steps[index]}
     progress.setdefault("choices", {})[step_name] = choice
-    progress["index"] = min(index + 1, len(steps)-1)
+    progress["completed"] = index == len(steps)-1
+    if not progress["completed"]: progress["index"] = index + 1
     state["answers"].append({"step": step_name, "choice": choice})
     save_session(session_id)
+    next_index = progress["index"]
     return {"saved": True, "session_id": session_id, "saved_choices": progress["choices"],
-            "next_step": steps[progress["index"]], "step_index": progress["index"]}
+            "next_step": steps[next_index], "step_index": next_index,
+            "completed": progress["completed"], "can_build_package": progress["completed"]}
 
 @mcp.tool()
 def go_to_previous_step(session_id: str) -> dict:
-    """Kembali satu tahap workflow tanpa menghapus pilihan yang sudah tersimpan."""
+    """Kembali satu tahap tanpa menghapus pilihan yang telah tersimpan."""
     state = SESSIONS.get(session_id)
-    if not state:
-        return {"error": "Sesi tidak ditemukan."}
-    progress = state.setdefault("workflow_progress", {"index": 0, "choices": {}})
-    progress["index"] = max(0, progress.get("index", 0)-1)
-    save_session(session_id)
+    if not state: return {"error": "Sesi tidak ditemukan."}
+    progress = state.setdefault("workflow_progress", {"index": 0, "choices": {}, "completed": False})
     steps = state["studio"].get("workflow", {}).get("stages", [])
-    return {"session_id": session_id, "step_index": progress["index"],
-            "step": steps[progress["index"]] if steps else "Paket output",
-            "saved_choices": progress.get("choices", {})}
+    if progress.get("completed"): progress["completed"] = False
+    else: progress["index"] = max(0, progress.get("index", 0)-1)
+    save_session(session_id)
+    index = min(progress.get("index", 0), max(0, len(steps)-1))
+    return {"session_id": session_id, "step_index": index,
+            "step": steps[index] if steps else "Paket output",
+            "saved_choices": progress.get("choices", {}), "completed": False}
 
 @mcp.tool()
 def list_saved_projects() -> dict:
@@ -262,6 +264,7 @@ def build_production_package(session_id: str) -> dict:
         "project_dna": state.get("dna", build_dna(state["studio"], state["brief"])),
         "master_dna_prompt": MASTER_DNA,
         "workflow_progress": state.get("workflow_progress", {}),
+        "studio_module_checklist": [{"id": m.get("id"), "label": m.get("label"), "required": m.get("required", True), "status": "siap_dikerjakan"} for m in state["studio"].get("production_modules", [])],
         "studio_modules": state["studio"].get("production_modules", []),
         "deliverables": {
             "creative_direction": "Konsep, tujuan, audiens, hook, dan arahan kreatif khusus studio.",
@@ -297,7 +300,7 @@ for sid, name, purpose in STUDIOS:
     mcp.tool()(make_studio_tool(sid, name, purpose))
 
 
-# MCP App UI: katalog visual 30 studio di dalam ChatGPT.
+# MCP App UI: katalog visual 12 studio di dalam ChatGPT.
 CATALOG_URI = "ui://izzuna/catalog-v1.html"
 WEB_DIR = Path(__file__).parent / "web"
 

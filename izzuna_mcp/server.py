@@ -161,7 +161,7 @@ def start_project(studio_id: str, idea: str, duration: str = "30 detik",
                   visual_style: str = "Sinematik profesional",
                   target_generator: str = "Belum ditentukan",
                   reference_notes: str = "") -> dict:
-    """Memulai proyek. Isi studio_id 01-30 dan jelaskan ide proyek."""
+    """Memulai proyek dengan profil produksi khusus katalog resmi 01-12."""
     if len(idea.strip()) < 3:
         raise ValueError("Jelaskan ide proyek minimal 3 karakter.")
     return start(studio_id, idea, duration, visual_style, target_generator, reference_notes)
@@ -181,6 +181,55 @@ def continue_project(session_id: str, answer: str) -> dict:
         "instruction": "Tanyakan satu detail penting pada satu waktu; jangan ulangi informasi yang sudah diberikan."
     }
 
+
+@mcp.tool()
+def get_workflow_step(session_id: str) -> dict:
+    """Mengambil tahap workflow berikutnya dari sesi proyek tersimpan."""
+    state = SESSIONS.get(session_id)
+    if not state:
+        return {"error": "Sesi tidak ditemukan."}
+    studio = state["studio"]
+    steps = studio.get("workflow", {}).get("stages", [])
+    progress = state.setdefault("workflow_progress", {"index": 0, "choices": {}})
+    index = min(progress.get("index", 0), max(0, len(steps)-1))
+    return {"session_id": session_id, "studio": studio["name"], "step_index": index,
+            "step": steps[index] if steps else "Paket output",
+            "steps": steps, "saved_choices": progress.get("choices", {}),
+            "production_modules": studio.get("production_modules", []),
+            "can_go_back": index > 0, "can_build_package": index >= len(steps)-1}
+
+@mcp.tool()
+def save_workflow_choice(session_id: str, step_name: str, choice: str) -> dict:
+    """Menyimpan satu pilihan workflow, lalu memajukan tahap tanpa menghapus jawaban sebelumnya."""
+    state = SESSIONS.get(session_id)
+    if not state:
+        return {"error": "Sesi tidak ditemukan."}
+    studio = state["studio"]
+    steps = studio.get("workflow", {}).get("stages", [])
+    progress = state.setdefault("workflow_progress", {"index": 0, "choices": {}})
+    index = progress.get("index", 0)
+    if not steps or step_name not in steps:
+        return {"error": "Tahap tidak valid.", "available_steps": steps}
+    progress.setdefault("choices", {})[step_name] = choice
+    progress["index"] = min(index + 1, len(steps)-1)
+    state["answers"].append({"step": step_name, "choice": choice})
+    save_session(session_id)
+    return {"saved": True, "session_id": session_id, "saved_choices": progress["choices"],
+            "next_step": steps[progress["index"]], "step_index": progress["index"]}
+
+@mcp.tool()
+def go_to_previous_step(session_id: str) -> dict:
+    """Kembali satu tahap workflow tanpa menghapus pilihan yang sudah tersimpan."""
+    state = SESSIONS.get(session_id)
+    if not state:
+        return {"error": "Sesi tidak ditemukan."}
+    progress = state.setdefault("workflow_progress", {"index": 0, "choices": {}})
+    progress["index"] = max(0, progress.get("index", 0)-1)
+    save_session(session_id)
+    steps = state["studio"].get("workflow", {}).get("stages", [])
+    return {"session_id": session_id, "step_index": progress["index"],
+            "step": steps[progress["index"]] if steps else "Paket output",
+            "saved_choices": progress.get("choices", {})}
 
 @mcp.tool()
 def list_saved_projects() -> dict:
@@ -212,13 +261,17 @@ def build_production_package(session_id: str) -> dict:
         "brief": state["brief"], "answers": state["answers"],
         "project_dna": state.get("dna", build_dna(state["studio"], state["brief"])),
         "master_dna_prompt": MASTER_DNA,
+        "workflow_progress": state.get("workflow_progress", {}),
+        "studio_modules": state["studio"].get("production_modules", []),
         "deliverables": {
-            "creative_direction": "Pilih konsep terkuat yang sesuai tujuan dan audiens.",
-            "storyline": "Buat pembuka, pengembangan, dan penutup sesuai durasi.",
-            "storyboard": "Susun scene, durasi, visual, aksi, kamera, dan audio.",
+            "creative_direction": "Konsep, tujuan, audiens, hook, dan arahan kreatif khusus studio.",
+            "storyline": "Premis, struktur cerita/script, konflik, beat, dan penutup sesuai jenis studio.",
+            "storyboard": "Scene-by-scene: durasi, visual, aksi, ekspresi, lokasi, kamera, transisi, dialog, dan audio.",
             "image_prompts": "Buat prompt per scene: subjek, identitas, lokasi, komposisi, kamera, cahaya, gaya, dan detail kontinuitas.",
             "video_prompts": "Buat prompt per scene: starting frame, gerak subjek, kamera, lingkungan, durasi, ending frame, dan batasan.",
-            "audio_direction": "Tentukan dialog/narasi, karakter suara, musik original/berlisensi, dan efek suara.",
+            "audio_direction": "Dialog/narasi, karakter suara, intonasi, musik original/berlisensi, ambience, dan efek suara.",
+            "editing_direction": "Urutan edit, transisi, pacing, subtitle, color grading, musik, CTA, dan format platform.",
+            "publication_assets": "Caption, judul, hook alternatif, thumbnail brief, dan checklist publikasi.",
             "quality_control": [
                 "Konsistensi karakter, produk, pakaian, lokasi, dan pencahayaan.",
                 "Kesesuaian durasi, kontinuitas antar-scene, ejaan, dan format platform.",
@@ -233,13 +286,13 @@ def make_studio_tool(studio_id, studio_name, purpose):
                     visual_style: str = "Sinematik profesional",
                     target_generator: str = "Belum ditentukan",
                     reference_notes: str = "") -> dict:
-        """Memulai workflow khusus studio ini."""
+        """Memulai workflow khusus katalog utama dengan profil produksi dan DNA studio."""
         return start(studio_id, idea, duration, visual_style, target_generator, reference_notes)
     studio_tool.__name__ = f"studio_{studio_id}_{studio_name.lower().replace(' ', '_').replace('&','and').replace('-','_')}"
     studio_tool.__doc__ = f"Memulai workflow {studio_name}. {purpose} Berikan ide, durasi, gaya visual, generator target, dan catatan referensi."
     return studio_tool
 
-# Daftarkan 30 tool khusus agar studio dapat dipilih langsung dari daftar tools.
+# Daftarkan 12 tool khusus agar setiap katalog utama memiliki entry point tersendiri.
 for sid, name, purpose in STUDIOS:
     mcp.tool()(make_studio_tool(sid, name, purpose))
 
@@ -252,8 +305,8 @@ apps.add_html_resource(
     CATALOG_URI,
     (WEB_DIR / "catalog.html").read_text(encoding="utf-8"),
     name="Katalog Visual Izzuna Labs",
-    title="30 Studio Kreatif IZZUNA LABS ID",
-    description="Katalog visual 30 studio kreatif dengan gambar dan tombol pilihan.",
+    title="12 Katalog Utama IZZUNA LABS ID",
+    description="Katalog visual 12 katalog utama resmi dengan gambar, subkategori, dan workflow.",
     csp=ResourceCsp(resource_domains=['https://images.unsplash.com', 'https://esm.sh'], connect_domains=['https://esm.sh']),
     prefers_border=True,
 )
@@ -263,7 +316,7 @@ apps.add_html_resource(
     visibility=["model", "app"],
     name="show_studio_catalog",
     title="Tampilkan Katalog Studio Izzuna",
-    description="Tampilkan katalog visual 30 studio Izzuna Labs dengan gambar dan pilihan studio.",
+    description="Tampilkan 12 katalog utama resmi IZZUNA LABS ID dengan gambar dan pilihan studio.",
 )
 def show_studio_catalog() -> dict:
     """Tampilkan 12 katalog utama resmi dalam bentuk kartu visual."""
